@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { View } from 'react-native';
+import CadastroDadosScreen from '@screens/CadastroDadosScreen';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -32,7 +33,8 @@ export default function App() {
   return (
     <View style={{ flex: 1 }} onLayout={onLayoutRootView}>
       <StatusBar style="dark" />
-      {/* <Navigation /> */}
+      {/* Tela única por enquanto; trocar por <Navigation /> quando houver mais telas */}
+      <CadastroDadosScreen />
     </View>
   );
 }

@@ -5,14 +5,15 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "minha-nazareno",
-    "newArchEnabled": true,
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "splash": {
       "resizeMode": "contain",
       "backgroundColor": "#FAF7F2"
     },
     "ios": {
-      "supportsTabletMode": false,
+      "supportsTablet": false,
       "bundleIdentifier": "com.minhaNazareno.app",
       "infoPlist": {
         "NSFaceIDUsageDescription": "Use sua biometria para entrar no app com segurança."
@@ -44,7 +45,8 @@
           "color": "#FAF7F2",
           "sounds": []
         }
-      ]
+      ],
+      "expo-font"
     ]
   }
 }
