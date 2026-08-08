@@ -47,7 +47,7 @@ export default function HomeScreen({ navigation }: InicioScreenProps<'Home'>) {
         getUsuario(),
         getPalavraDoDia(),
         getProximosEventos(5),
-        getAvisosRecentes(3),
+        getAvisosRecentes(5),
         getQuantidadeNaoLidas(),
       ]);
 
