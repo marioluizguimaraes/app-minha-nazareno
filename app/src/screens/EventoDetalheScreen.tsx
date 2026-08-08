@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -9,6 +9,7 @@ import {
   ActivityIndicator,
   Alert,
   Share,
+  RefreshControl,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Button, CategoriaBadge, ImagemComFallback } from '@components/index';
@@ -20,6 +21,7 @@ import {
   type EventoComPresenca,
 } from '@services/eventosService';
 import { dataPorExtenso, faixaDeHorario, diaDoMes, mesAbreviado } from '@utils/data';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import type { AgendaScreenProps } from '@navigation/types';
 
 /** Detalhe do Evento (RF-021, RF-022). */
@@ -31,15 +33,16 @@ export default function EventoDetalheScreen({
   const [evento, setEvento] = useState<EventoComPresenca | null>(null);
   const [salvando, setSalvando] = useState(false);
 
-  useEffect(() => {
-    let ativo = true;
-    getEventoPorId(eventoId).then((encontrado) => {
-      if (ativo) setEvento(encontrado ?? null);
-    });
-    return () => {
-      ativo = false;
-    };
+  const carregar = useCallback(async () => {
+    const encontrado = await getEventoPorId(eventoId);
+    setEvento(encontrado ?? null);
   }, [eventoId]);
+
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
+
+  const { refreshing, onRefresh } = usePullToRefresh(carregar);
 
   async function alternarPresenca() {
     if (!evento) return;
@@ -75,7 +78,18 @@ export default function EventoDetalheScreen({
 
   return (
     <View style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.accentOlive}
+            colors={[colors.accentOlive]}
+          />
+        }
+      >
         {/* Capa com header transparente sobre a imagem (seção 3.4) */}
         <ImagemComFallback uri={evento.imagemUrl} style={styles.capa} iconSize={48}>
           <SafeAreaView style={styles.capaHeader}>

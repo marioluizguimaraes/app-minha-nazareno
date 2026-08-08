@@ -1,9 +1,18 @@
-import { useEffect, useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, SafeAreaView, ActivityIndicator } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  SafeAreaView,
+  ActivityIndicator,
+  RefreshControl,
+} from 'react-native';
 import { BackButton, BrandBadge, CampanhaCard } from '@components/index';
 import { colors, spacing, fontSize } from '@constants/index';
 import { useContribuicao } from '@contexts/ContribuicaoContext';
 import { getCampanhasAtivas, type Campanha } from '@services/campanhasService';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import type { DizimosScreenProps } from '@navigation/types';
 
 /** Selecionar Campanha (RF-040a). */
@@ -16,19 +25,17 @@ export default function SelecionarCampanhaScreen({
   // Fixa o "agora" no carregamento para os prazos não oscilarem entre renders.
   const [agora] = useState(() => new Date());
 
-  useEffect(() => {
-    let ativo = true;
-
-    getCampanhasAtivas().then((lista) => {
-      if (!ativo) return;
-      setCampanhas(lista);
-      setCarregando(false);
-    });
-
-    return () => {
-      ativo = false;
-    };
+  const carregar = useCallback(async () => {
+    const lista = await getCampanhasAtivas();
+    setCampanhas(lista);
+    setCarregando(false);
   }, []);
+
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
+
+  const { refreshing, onRefresh } = usePullToRefresh(carregar);
 
   function escolher(campanha: Campanha) {
     setCampanha(campanha);
@@ -53,7 +60,18 @@ export default function SelecionarCampanhaScreen({
           <ActivityIndicator color={colors.accentOlive} />
         </View>
       ) : (
-        <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+        <ScrollView
+          contentContainerStyle={styles.scroll}
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor={colors.accentOlive}
+              colors={[colors.accentOlive]}
+            />
+          }
+        >
           {campanhas.map((campanha) => (
             <CampanhaCard
               key={campanha.id}

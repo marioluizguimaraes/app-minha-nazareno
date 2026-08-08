@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   StyleSheet,
   SafeAreaView,
   ActivityIndicator,
+  RefreshControl,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AvisoItem, EventoCard, PalavraDoDiaCarrossel } from '@components/index';
@@ -16,6 +17,7 @@ import { getPalavraDoDia, type Versiculo } from '@services/versiculosService';
 import { getProximosEventos, type Evento } from '@services/eventosService';
 import { getAvisosRecentes, type Aviso } from '@services/avisosService';
 import { getQuantidadeNaoLidas } from '@services/notificacoesService';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import type { InicioScreenProps } from '@navigation/types';
 
 const PADDING_TELA = spacing.xl;
@@ -39,32 +41,28 @@ export default function HomeScreen({ navigation }: InicioScreenProps<'Home'>) {
   const [naoLidas, setNaoLidas] = useState(0);
   const [carregando, setCarregando] = useState(true);
 
-  useEffect(() => {
-    let ativo = true;
+  const carregar = useCallback(async () => {
+    const [usuarioAtual, palavra, proximos, recentes, contador] = await Promise.all([
+      getUsuario(),
+      getPalavraDoDia(),
+      getProximosEventos(5),
+      getAvisosRecentes(5),
+      getQuantidadeNaoLidas(),
+    ]);
 
-    async function carregar() {
-      const [usuarioAtual, palavra, proximos, recentes, contador] = await Promise.all([
-        getUsuario(),
-        getPalavraDoDia(),
-        getProximosEventos(5),
-        getAvisosRecentes(5),
-        getQuantidadeNaoLidas(),
-      ]);
-
-      if (!ativo) return;
-      setUsuario(usuarioAtual);
-      setVersiculos(palavra);
-      setEventos(proximos);
-      setAvisos(recentes);
-      setNaoLidas(contador);
-      setCarregando(false);
-    }
-
-    carregar();
-    return () => {
-      ativo = false;
-    };
+    setUsuario(usuarioAtual);
+    setVersiculos(palavra);
+    setEventos(proximos);
+    setAvisos(recentes);
+    setNaoLidas(contador);
+    setCarregando(false);
   }, []);
+
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
+
+  const { refreshing, onRefresh } = usePullToRefresh(carregar);
 
   /** Destinos já construídos. `undefined` deixa o atalho inerte. */
   const ATALHOS: Partial<Record<string, () => void>> = {
@@ -85,7 +83,18 @@ export default function HomeScreen({ navigation }: InicioScreenProps<'Home'>) {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.accentOlive}
+            colors={[colors.accentOlive]}
+          />
+        }
+      >
         {/* Saudação personalizada (RF-001) + sino com contador (RF-002) */}
         <View style={styles.header}>
           <View style={styles.greeting}>

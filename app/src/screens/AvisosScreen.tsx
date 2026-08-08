@@ -6,6 +6,7 @@ import {
   StyleSheet,
   SafeAreaView,
   ActivityIndicator,
+  RefreshControl,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import {
@@ -18,6 +19,7 @@ import {
 } from '@components/index';
 import { colors, spacing, fontSize, radius } from '@constants/index';
 import { getAvisosOrdenados, type Aviso, type CategoriaAviso } from '@services/avisosService';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import type { InicioScreenProps } from '@navigation/types';
 
 type ChaveFiltro = 'todos' | 'urgente' | CategoriaAviso;
@@ -47,6 +49,7 @@ export default function AvisosScreen({ navigation }: InicioScreenProps<'AvisosLi
 
   useEffect(() => navigation.addListener('focus', carregar), [navigation, carregar]);
 
+  const { refreshing, onRefresh } = usePullToRefresh(carregar);
 
   const abrir = (id: string) => navigation.navigate('AvisoDetalhe', { avisoId: id });
 
@@ -63,7 +66,18 @@ export default function AvisosScreen({ navigation }: InicioScreenProps<'AvisosLi
 
   return (
     <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.accentOlive}
+            colors={[colors.accentOlive]}
+          />
+        }
+      >
         <BrandBadge />
 
         <View style={styles.header}>

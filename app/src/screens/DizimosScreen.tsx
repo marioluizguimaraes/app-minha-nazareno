@@ -1,5 +1,13 @@
-import { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet, SafeAreaView } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  ScrollView,
+  StyleSheet,
+  SafeAreaView,
+  RefreshControl,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { BrandBadge, Button, CardNavy } from '@components/index';
 import { colors, spacing, fontSize, radius } from '@constants/index';
@@ -7,6 +15,7 @@ import { useContribuicao } from '@contexts/ContribuicaoContext';
 import { getUsuario } from '@services/usuarioService';
 import { getTotais, type TipoContribuicao } from '@services/contribuicoesService';
 import { formatarMoeda } from '@utils/moeda';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import type { DizimosScreenProps } from '@navigation/types';
 
 /** Grid 2x2 de tipos de contribuição (RF-040). */
@@ -27,23 +36,19 @@ export default function DizimosScreen({ navigation }: DizimosScreenProps<'Dizimo
   const [totalAno, setTotalAno] = useState(0);
   const [anoReferencia, setAnoReferencia] = useState(new Date().getFullYear());
 
-  useEffect(() => {
-    let ativo = true;
-
-    async function carregar() {
-      const agora = new Date();
-      const usuario = await getUsuario();
-      const { totalAno: total } = await getTotais(usuario.id, agora);
-      if (!ativo) return;
-      setTotalAno(total);
-      setAnoReferencia(agora.getFullYear());
-    }
-
-    carregar();
-    return () => {
-      ativo = false;
-    };
+  const carregar = useCallback(async () => {
+    const agora = new Date();
+    const usuario = await getUsuario();
+    const { totalAno: total } = await getTotais(usuario.id, agora);
+    setTotalAno(total);
+    setAnoReferencia(agora.getFullYear());
   }, []);
+
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
+
+  const { refreshing, onRefresh } = usePullToRefresh(carregar);
 
   function continuar() {
     // Campanha exige escolher qual antes de definir o valor (RF-040a);
@@ -57,6 +62,14 @@ export default function DizimosScreen({ navigation }: DizimosScreenProps<'Dizimo
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.accentOlive}
+            colors={[colors.accentOlive]}
+          />
+        }
       >
         <BrandBadge />
         <Text style={styles.pageTitle}>Dízimos e Ofertas</Text>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   SafeAreaView,
   ActivityIndicator,
   Share,
+  RefreshControl,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import {
@@ -27,6 +28,7 @@ import {
   type Pregacao,
 } from '@services/estudosService';
 import { dataLongaPorExtenso, duracao } from '@utils/data';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import type { ConteudosScreenProps } from '@navigation/types';
 
 /**
@@ -42,15 +44,16 @@ export default function PregacaoDetalheScreen({
   const { pregacaoId } = route.params;
   const [pregacao, setPregacao] = useState<Pregacao | null>(null);
 
-  useEffect(() => {
-    let ativo = true;
-    getPregacaoPorId(pregacaoId).then((encontrada) => {
-      if (ativo) setPregacao(encontrada ?? null);
-    });
-    return () => {
-      ativo = false;
-    };
+  const carregar = useCallback(async () => {
+    const encontrada = await getPregacaoPorId(pregacaoId);
+    setPregacao(encontrada ?? null);
   }, [pregacaoId]);
+
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
+
+  const { refreshing, onRefresh } = usePullToRefresh(carregar);
 
   async function favoritar() {
     if (!pregacao) return;
@@ -83,7 +86,18 @@ export default function PregacaoDetalheScreen({
 
   return (
     <View style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.accentOlive}
+            colors={[colors.accentOlive]}
+          />
+        }
+      >
         {temVideo ? (
           <>
             <ImagemComFallback uri={pregacao.thumbnailUrl} style={styles.player} iconSize={44}>

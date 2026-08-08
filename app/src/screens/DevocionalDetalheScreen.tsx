@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   SafeAreaView,
   ActivityIndicator,
   Share,
+  RefreshControl,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { BackButton, BotaoFavorito, Button, CorpoEstudo, ProgressBar } from '@components/index';
@@ -19,6 +20,7 @@ import {
   type Devocional,
 } from '@services/estudosService';
 import { dataLongaPorExtenso, duracao } from '@utils/data';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import type { ConteudosScreenProps } from '@navigation/types';
 
 /** Detalhe do Devocional (RF-051). */
@@ -29,15 +31,16 @@ export default function DevocionalDetalheScreen({
   const { devocionalId } = route.params;
   const [devocional, setDevocional] = useState<Devocional | null>(null);
 
-  useEffect(() => {
-    let ativo = true;
-    getDevocionalPorId(devocionalId).then((encontrado) => {
-      if (ativo) setDevocional(encontrado ?? null);
-    });
-    return () => {
-      ativo = false;
-    };
+  const carregar = useCallback(async () => {
+    const encontrado = await getDevocionalPorId(devocionalId);
+    setDevocional(encontrado ?? null);
   }, [devocionalId]);
+
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
+
+  const { refreshing, onRefresh } = usePullToRefresh(carregar);
 
   async function favoritar() {
     if (!devocional) return;
@@ -68,7 +71,18 @@ export default function DevocionalDetalheScreen({
 
   return (
     <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.accentOlive}
+            colors={[colors.accentOlive]}
+          />
+        }
+      >
         <View style={styles.topo}>
           <BackButton onPress={() => navigation.goBack()} />
           <View style={styles.topoAcoes}>

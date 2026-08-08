@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -10,12 +10,14 @@ import {
   Linking,
   Share,
   Alert,
+  RefreshControl,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AvisoCategoriaBadge, Button, ImagemComFallback } from '@components/index';
 import { colors, spacing, fontSize, radius } from '@constants/index';
 import { getAvisoPorId, type Aviso } from '@services/avisosService';
 import { diaMesAnoPorExtenso, dataPorExtenso } from '@utils/data';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import type { InicioScreenProps } from '@navigation/types';
 
 /** Detalhe do Aviso (RF-071). */
@@ -26,15 +28,16 @@ export default function AvisoDetalheScreen({
   const { avisoId } = route.params;
   const [aviso, setAviso] = useState<Aviso | null>(null);
 
-  useEffect(() => {
-    let ativo = true;
-    getAvisoPorId(avisoId).then((encontrado) => {
-      if (ativo) setAviso(encontrado ?? null);
-    });
-    return () => {
-      ativo = false;
-    };
+  const carregar = useCallback(async () => {
+    const encontrado = await getAvisoPorId(avisoId);
+    setAviso(encontrado ?? null);
   }, [avisoId]);
+
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
+
+  const { refreshing, onRefresh } = usePullToRefresh(carregar);
 
   async function compartilhar() {
     if (!aviso) return;
@@ -67,7 +70,18 @@ export default function AvisoDetalheScreen({
 
   return (
     <View style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.accentOlive}
+            colors={[colors.accentOlive]}
+          />
+        }
+      >
         <ImagemComFallback uri={aviso.imagemUrl} style={styles.capa} iconSize={48}>
           <SafeAreaView style={styles.capaHeader}>
             <TouchableOpacity

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   SafeAreaView,
   ActivityIndicator,
   Alert,
+  RefreshControl,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import type { StackNavigationProp } from '@react-navigation/stack';
@@ -15,6 +16,7 @@ import { Avatar, BrandBadge, Button, GrupoResumoCard, OpcaoItem } from '@compone
 import { colors, spacing, fontSize, radius } from '@constants/index';
 import { getUsuario, sair, type Usuario } from '@services/usuarioService';
 import { getMeusGrupos, type Grupo } from '@services/gruposService';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import type { AppTabScreenProps, RootStackParamList } from '@navigation/types';
 
 const VERSAO_APP = 'v1.0.0';
@@ -26,23 +28,19 @@ export default function PerfilScreen({ navigation }: AppTabScreenProps<'Perfil'>
   const [carregando, setCarregando] = useState(true);
   const [saindo, setSaindo] = useState(false);
 
-  useEffect(() => {
-    let ativo = true;
-
-    async function carregar() {
-      const usuarioAtual = await getUsuario();
-      const meusGrupos = await getMeusGrupos(usuarioAtual.id);
-      if (!ativo) return;
-      setUsuario(usuarioAtual);
-      setGrupos(meusGrupos);
-      setCarregando(false);
-    }
-
-    carregar();
-    return () => {
-      ativo = false;
-    };
+  const carregar = useCallback(async () => {
+    const usuarioAtual = await getUsuario();
+    const meusGrupos = await getMeusGrupos(usuarioAtual.id);
+    setUsuario(usuarioAtual);
+    setGrupos(meusGrupos);
+    setCarregando(false);
   }, []);
+
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
+
+  const { refreshing, onRefresh } = usePullToRefresh(carregar);
 
   /**
    * Os destinos abaixo pertencem a fases posteriores do plano. Enquanto não
@@ -82,7 +80,18 @@ export default function PerfilScreen({ navigation }: AppTabScreenProps<'Perfil'>
 
   return (
     <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.accentOlive}
+            colors={[colors.accentOlive]}
+          />
+        }
+      >
         <View style={styles.topBar}>
           <BrandBadge />
           <TouchableOpacity

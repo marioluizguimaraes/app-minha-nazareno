@@ -8,6 +8,7 @@ import {
   SafeAreaView,
   ActivityIndicator,
   Share,
+  RefreshControl,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { BotaoFavorito, Button, ImagemComFallback, ProgressBar } from '@components/index';
@@ -19,6 +20,7 @@ import {
   type Capitulo,
   type Serie,
 } from '@services/estudosService';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import type { ConteudosScreenProps } from '@navigation/types';
 
 /** Detalhe da Série de Estudo (RF-050a). */
@@ -37,6 +39,8 @@ export default function SerieDetalheScreen({
   useEffect(() => {
     carregar();
   }, [carregar]);
+
+  const { refreshing, onRefresh } = usePullToRefresh(carregar);
 
   async function favoritar() {
     if (!serie) return;
@@ -68,7 +72,18 @@ export default function SerieDetalheScreen({
 
   return (
     <View style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.accentOlive}
+            colors={[colors.accentOlive]}
+          />
+        }
+      >
         <ImagemComFallback uri={serie.imagemUrl} style={styles.capa} iconSize={48}>
           <View style={styles.capaVeu} />
           <SafeAreaView style={styles.capaHeader}>

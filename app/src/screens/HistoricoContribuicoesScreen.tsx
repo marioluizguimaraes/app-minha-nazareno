@@ -1,5 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, SafeAreaView, ActivityIndicator } from 'react-native';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  SafeAreaView,
+  ActivityIndicator,
+  RefreshControl,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { BackButton, BrandBadge, CardNavy, Chip } from '@components/index';
 import { colors, spacing, fontSize, radius } from '@constants/index';
@@ -7,6 +15,7 @@ import { getUsuario } from '@services/usuarioService';
 import { getContribuicoes, getTotais, type Contribuicao } from '@services/contribuicoesService';
 import { formatarMoeda } from '@utils/moeda';
 import { mesEAno, diaEMesCurto } from '@utils/data';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import type { DizimosScreenProps } from '@navigation/types';
 
 type ChaveFiltro = 'todos' | 'mes' | 'trimestre' | 'anoAtual' | 'anoAnterior';
@@ -60,26 +69,22 @@ export default function HistoricoContribuicoesScreen({
   const [carregando, setCarregando] = useState(true);
   const [agora] = useState(() => new Date());
 
-  useEffect(() => {
-    let ativo = true;
-
-    async function carregar() {
-      const usuario = await getUsuario();
-      const [lista, somas] = await Promise.all([
-        getContribuicoes(usuario.id),
-        getTotais(usuario.id, agora),
-      ]);
-      if (!ativo) return;
-      setContribuicoes(lista);
-      setTotais(somas);
-      setCarregando(false);
-    }
-
-    carregar();
-    return () => {
-      ativo = false;
-    };
+  const carregar = useCallback(async () => {
+    const usuario = await getUsuario();
+    const [lista, somas] = await Promise.all([
+      getContribuicoes(usuario.id),
+      getTotais(usuario.id, agora),
+    ]);
+    setContribuicoes(lista);
+    setTotais(somas);
+    setCarregando(false);
   }, [agora]);
+
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
+
+  const { refreshing, onRefresh } = usePullToRefresh(carregar);
 
   const filtros: { chave: ChaveFiltro; label: string }[] = useMemo(
     () => [
@@ -113,7 +118,18 @@ export default function HistoricoContribuicoesScreen({
 
   return (
     <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.accentOlive}
+            colors={[colors.accentOlive]}
+          />
+        }
+      >
         <BrandBadge />
         <View style={styles.tituloRow}>
           <BackButton onPress={() => navigation.goBack()} />

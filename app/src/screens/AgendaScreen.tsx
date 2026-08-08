@@ -7,6 +7,7 @@ import {
   StyleSheet,
   SafeAreaView,
   ActivityIndicator,
+  RefreshControl,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { BackButton, BrandBadge, CATEGORIAS, Chip, EventoListaCard } from '@components/index';
@@ -21,6 +22,7 @@ import {
   type PeriodoAgenda,
 } from '@services/eventosService';
 import { intervaloPorExtenso } from '@utils/data';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import type { AgendaScreenProps } from '@navigation/types';
 
 const PERIODOS: { chave: PeriodoAgenda; label: string }[] = [
@@ -73,6 +75,8 @@ export default function AgendaScreen({ navigation }: AgendaScreenProps<'AgendaLi
   // Ao voltar do Detalhe, o RSVP pode ter mudado — recarrega a lista.
   useEffect(() => navigation.addListener('focus', carregar), [navigation, carregar]);
 
+  const { refreshing, onRefresh } = usePullToRefresh(carregar);
+
   /** Dias do intervalo, para a faixa da semana (RF-020c). */
   const diasDaSemana = useMemo(() => {
     if (periodo !== 'semana') return [];
@@ -85,7 +89,18 @@ export default function AgendaScreen({ navigation }: AgendaScreenProps<'AgendaLi
 
   return (
     <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.accentOlive}
+            colors={[colors.accentOlive]}
+          />
+        }
+      >
         <BrandBadge />
 
         <View style={styles.header}>

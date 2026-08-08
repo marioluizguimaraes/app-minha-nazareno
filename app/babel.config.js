@@ -14,6 +14,7 @@ module.exports = function (api) {
             '@contexts': './src/contexts',
             '@screens': './src/screens',
             '@mocks': './src/mocks',
+            '@hooks': './src/hooks',
             '@services': './src/services',
             '@utils': './src/utils',
             '@constants': './src/constants',

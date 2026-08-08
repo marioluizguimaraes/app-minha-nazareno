@@ -8,12 +8,14 @@ import {
   SafeAreaView,
   ActivityIndicator,
   Alert,
+  RefreshControl,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { BackButton, BrandBadge, EventoListaCard, SegmentedControl } from '@components/index';
 import { colors, spacing, fontSize, radius } from '@constants/index';
 import { getUsuario } from '@services/usuarioService';
 import { getMeusEventos, cancelarPresenca, type EventoComPresenca } from '@services/eventosService';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import type { AgendaScreenProps } from '@navigation/types';
 
 type Aba = 'proximos' | 'realizados';
@@ -39,6 +41,8 @@ export default function MeusEventosScreen({ navigation }: AgendaScreenProps<'Meu
 
   useEffect(() => navigation.addListener('focus', carregar), [navigation, carregar]);
 
+  const { refreshing, onRefresh } = usePullToRefresh(carregar);
+
   function confirmarCancelamento(evento: EventoComPresenca) {
     Alert.alert('Cancelar presença', `Deseja cancelar sua presença em "${evento.titulo}"?`, [
       { text: 'Manter', style: 'cancel' },
@@ -62,7 +66,18 @@ export default function MeusEventosScreen({ navigation }: AgendaScreenProps<'Meu
 
   return (
     <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.accentOlive}
+            colors={[colors.accentOlive]}
+          />
+        }
+      >
         <BrandBadge />
 
         <View style={styles.header}>

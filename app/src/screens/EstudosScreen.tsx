@@ -7,6 +7,7 @@ import {
   StyleSheet,
   SafeAreaView,
   ActivityIndicator,
+  RefreshControl,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import {
@@ -35,6 +36,7 @@ import {
   type Serie,
   type TipoConteudo,
 } from '@services/estudosService';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import type { ConteudosScreenProps } from '@navigation/types';
 
 type Aba = 'devocionais' | 'series' | 'pregacoes' | 'favoritos';
@@ -96,6 +98,8 @@ export default function EstudosScreen({ navigation }: ConteudosScreenProps<'Estu
   // Voltar de um detalhe pode ter mudado favorito ou progresso.
   useEffect(() => navigation.addListener('focus', carregar), [navigation, carregar]);
 
+  const { refreshing, onRefresh } = usePullToRefresh(carregar);
+
   async function favoritar(tipo: TipoConteudo, id: string) {
     await alternarFavorito(tipo, id);
     await carregar();
@@ -141,7 +145,18 @@ export default function EstudosScreen({ navigation }: ConteudosScreenProps<'Estu
       {carregando ? (
         <ActivityIndicator color={colors.accentOlive} style={styles.carregando} />
       ) : (
-        <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+        <ScrollView
+          contentContainerStyle={styles.scroll}
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor={colors.accentOlive}
+              colors={[colors.accentOlive]}
+            />
+          }
+        >
           {aba === 'devocionais' && (
             <EstudosAbaDevocionais
               destaque={destaque}
