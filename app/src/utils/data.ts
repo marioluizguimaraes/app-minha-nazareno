@@ -1,0 +1,183 @@
+/**
+ * Formatação de datas.
+ *
+ * Os mocks guardam datas em ISO 8601 puro (ex: "2026-08-18T19:00:00"), como
+ * uma API real devolveria. Toda apresentação ("Sábado • 19h", "18 MAI") é
+ * responsabilidade da tela e mora aqui.
+ */
+
+const DIAS_DA_SEMANA = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+
+const MESES_ABREVIADOS = [
+  'JAN',
+  'FEV',
+  'MAR',
+  'ABR',
+  'MAI',
+  'JUN',
+  'JUL',
+  'AGO',
+  'SET',
+  'OUT',
+  'NOV',
+  'DEZ',
+];
+
+/** Número do dia, para o badge de data de evento. Ex: "18". */
+export function diaDoMes(iso: string) {
+  return String(new Date(iso).getDate()).padStart(2, '0');
+}
+
+/** Mês abreviado em maiúsculas, para o badge de data. Ex: "MAI". */
+export function mesAbreviado(iso: string) {
+  return MESES_ABREVIADOS[new Date(iso).getMonth()];
+}
+
+const DIAS_POR_EXTENSO = [
+  'Domingo',
+  'Segunda-feira',
+  'Terça-feira',
+  'Quarta-feira',
+  'Quinta-feira',
+  'Sexta-feira',
+  'Sábado',
+];
+
+const MESES_POR_EXTENSO = [
+  'Janeiro',
+  'Fevereiro',
+  'Março',
+  'Abril',
+  'Maio',
+  'Junho',
+  'Julho',
+  'Agosto',
+  'Setembro',
+  'Outubro',
+  'Novembro',
+  'Dezembro',
+];
+
+/** Data curta com mês abreviado. Ex: "03 Ago 2026". */
+export function dataPorExtensoCurta(iso: string) {
+  const data = new Date(iso);
+  const mes = MESES_ABREVIADOS[data.getMonth()];
+  const capitalizado = `${mes.charAt(0)}${mes.slice(1).toLowerCase()}`;
+  return `${String(data.getDate()).padStart(2, '0')} ${capitalizado} ${data.getFullYear()}`;
+}
+
+/** Data por extenso do cabeçalho de pregação. Ex: "03 de Agosto de 2026". */
+export function dataLongaPorExtenso(iso: string) {
+  const data = new Date(iso);
+  return `${String(data.getDate()).padStart(2, '0')} de ${MESES_POR_EXTENSO[data.getMonth()]} de ${data.getFullYear()}`;
+}
+
+/** Duração em "MM:SS" ou "H:MM:SS", usada em áudio e vídeo. */
+export function duracao(segundos: number) {
+  const h = Math.floor(segundos / 3600);
+  const m = Math.floor((segundos % 3600) / 60);
+  const s = segundos % 60;
+  const mm = String(m).padStart(2, '0');
+  const ss = String(s).padStart(2, '0');
+  return h > 0 ? `${h}:${mm}:${ss}` : `${m}:${ss}`;
+}
+
+/** Data completa do card da Agenda. Ex: "Domingo, 4 de Agosto • 19h". */
+export function dataPorExtenso(iso: string) {
+  const data = new Date(iso);
+  const dia = DIAS_POR_EXTENSO[data.getDay()];
+  const mes = MESES_POR_EXTENSO[data.getMonth()];
+  return `${dia}, ${data.getDate()} de ${mes} • ${horaCurta(iso)}`;
+}
+
+/** Faixa de horário do detalhe do evento. Ex: "19h às 22h". */
+export function faixaDeHorario(inicioIso: string, fimIso: string) {
+  return `${horaCurta(inicioIso)} às ${horaCurta(fimIso)}`;
+}
+
+/** Hora sem minutos quando são zero. Ex: "19h", "19h30". */
+export function horaCurta(iso: string) {
+  const data = new Date(iso);
+  const minutos = data.getMinutes();
+  return minutos ? `${data.getHours()}h${String(minutos).padStart(2, '0')}` : `${data.getHours()}h`;
+}
+
+/** Intervalo exibido no seletor de período. Ex: "4 – 10 de Agosto". */
+export function intervaloPorExtenso(inicio: Date, fim: Date) {
+  const mesInicio = MESES_POR_EXTENSO[inicio.getMonth()];
+  const mesFim = MESES_POR_EXTENSO[fim.getMonth()];
+
+  if (inicio.getFullYear() !== fim.getFullYear()) {
+    return `${inicio.getDate()} de ${mesInicio} ${inicio.getFullYear()} – ${fim.getDate()} de ${mesFim} ${fim.getFullYear()}`;
+  }
+  if (inicio.getMonth() !== fim.getMonth()) {
+    return `${inicio.getDate()} de ${mesInicio} – ${fim.getDate()} de ${mesFim}`;
+  }
+  return `${inicio.getDate()} – ${fim.getDate()} de ${mesInicio}`;
+}
+
+/** Cabeçalho de agrupamento do histórico. Ex: "Agosto 2026". */
+export function mesEAno(iso: string) {
+  const data = new Date(iso);
+  return `${MESES_POR_EXTENSO[data.getMonth()]} ${data.getFullYear()}`;
+}
+
+/** Data curta usada nos itens de histórico. Ex: "07 Ago". */
+export function diaEMesCurto(iso: string) {
+  const data = new Date(iso);
+  const mes = MESES_ABREVIADOS[data.getMonth()];
+  return `${String(data.getDate()).padStart(2, '0')} ${mes.charAt(0)}${mes.slice(1).toLowerCase()}`;
+}
+
+/** Data e hora completas do comprovante. Ex: "07/08/2026 às 14:32". */
+export function dataHoraCompleta(iso: string) {
+  const data = new Date(iso);
+  const dia = String(data.getDate()).padStart(2, '0');
+  const mes = String(data.getMonth() + 1).padStart(2, '0');
+  const hora = String(data.getHours()).padStart(2, '0');
+  const minutos = String(data.getMinutes()).padStart(2, '0');
+  return `${dia}/${mes}/${data.getFullYear()} às ${hora}:${minutos}`;
+}
+
+/** Dias restantes até a data informada, nunca negativo. */
+export function diasRestantes(iso: string, referencia: Date) {
+  const MS_POR_DIA = 24 * 60 * 60 * 1000;
+  const diferenca = new Date(iso).getTime() - referencia.getTime();
+  return Math.max(0, Math.ceil(diferenca / MS_POR_DIA));
+}
+
+/** Contagem regressiva em "MM:SS", usada na expiração do código Pix. */
+export function contagemRegressiva(segundos: number) {
+  const min = String(Math.floor(segundos / 60)).padStart(2, '0');
+  const seg = String(segundos % 60).padStart(2, '0');
+  return `${min}:${seg}`;
+}
+
+const DIAS_NO_PLURAL = [
+  'Domingos',
+  'Segundas',
+  'Terças',
+  'Quartas',
+  'Quintas',
+  'Sextas',
+  'Sábados',
+];
+
+/**
+ * Recorrência semanal de um grupo. Ex: (4, "20:00") → "Quintas • 20h".
+ * Recebe o dia como número (0–6) e a hora em "HH:mm", como vêm do dado.
+ */
+export function recorrenciaSemanal(diaSemana: number, horario: string) {
+  const [hora, minutos] = horario.split(':');
+  const horaFormatada = minutos === '00' ? `${Number(hora)}h` : `${Number(hora)}h${minutos}`;
+  return `${DIAS_NO_PLURAL[diaSemana]} • ${horaFormatada}`;
+}
+
+/** Dia da semana + hora, como aparece nos cards de evento. Ex: "Sábado • 19h". */
+export function diaSemanaEHora(iso: string) {
+  const data = new Date(iso);
+  const hora = data.getHours();
+  const minutos = data.getMinutes();
+  const horaFormatada = minutos ? `${hora}h${String(minutos).padStart(2, '0')}` : `${hora}h`;
+  return `${DIAS_DA_SEMANA[data.getDay()]} • ${horaFormatada}`;
+}

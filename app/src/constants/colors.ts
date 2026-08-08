@@ -1,51 +1,49 @@
 /**
- * Paleta de cores do aplicativo Minha Nazareno
- * Personalize conforme identidade visual da sua igreja
+ * Tokens de cor do Design System — seção 3.1 do documento de requisitos.
+ *
+ * Os valores foram amostrados diretamente dos protótipos em
+ * docs/telas-prototipação/, e não estimados. Nenhuma cor deve ser
+ * escrita direto nas telas: sempre referenciar um token daqui.
  */
 
 export const colors = {
-  // Cores Primárias
-  primary: '#1f41bb', // Azul principal
-  primaryLight: '#5a6fdc',
-  primaryDark: '#0d1d7d',
+  // Superfícies
+  bgPrimary: '#FBF8F4', // fundo geral do app (off-white/creme quente)
+  surfaceCard: '#FFFFFF', // fundo de cards
+  inputBg: '#FAF8F6', // fundo dos campos de formulário
+  iconBg: '#F8EDDE', // fundo dos ícones circulares (bege claro)
 
-  // Cores Secundárias
-  secondary: '#6c757d', // Cinza
-  secondaryLight: '#adb5bd',
-  secondaryDark: '#495057',
+  // Texto
+  textPrimary: '#111111', // títulos e textos principais
+  textSecondary: '#626773', // subtítulos e descrições
+  textOnDark: '#FFFFFF', // texto sobre navy/oliva
 
-  // Status
-  success: '#28a745',
-  successLight: '#d4edda',
-  successDark: '#155724',
+  // Acentos
+  accentOlive: '#444512', // cor de ação principal (botões, itens ativos)
+  accentDark: '#061120', // cards de destaque/resumo (navy)
+  accentGold: '#E3BD76', // destaques sobre fundo navy
+  accentNotification: '#9B2C2C', // badge de notificação/urgência
 
-  danger: '#dc3545',
-  dangerLight: '#f8d7da',
-  dangerDark: '#721c24',
+  // Estruturais
+  border: '#E0D8CC',
+  stepInactive: '#E2E0E0',
+  divider: '#EFEBE4',
 
-  warning: '#ffc107',
-  warningLight: '#fff3cd',
-  warningDark: '#856404',
+  // Espaço reservado de imagem (quando o dado ainda não tem `imagemUrl`)
+  imagemFallbackBg: '#E5E2DC',
 
-  info: '#17a2b8',
-  infoLight: '#d1ecf1',
-  infoDark: '#0c5460',
+  // Badges de categoria de evento (amostrados do protótipo da Agenda)
+  categoriaCultoBg: '#EDEDDF',
+  categoriaCultoText: '#2D3202',
+  categoriaJovensBg: '#F9E9D7',
+  categoriaJovensText: '#B84D01',
+  categoriaGruposBg: '#E5EAF2',
+  categoriaGruposText: '#36639C',
+  categoriaEspecialBg: '#EAE6EE',
+  categoriaEspecialText: '#5D4D8B',
 
-  // Backgrounds
-  background: '#ffffff',
-  backgroundSecondary: '#f8f9fa',
-  backgroundTertiary: '#e9ecef',
-
-  // Textos
-  text: '#212529',
-  textSecondary: '#6c757d',
-  textTertiary: '#adb5bd',
-
-  // Borders
-  border: '#dee2e6',
-  borderLight: '#f1f3f5',
-
-  // Especiais
+  // Utilitários
+  white: '#FFFFFF',
   overlay: 'rgba(0, 0, 0, 0.5)',
   transparent: 'transparent',
 };
