@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ntf_001",
+    "titulo": "Encontro de Jovens confirmado",
+    "mensagem": "Sua presença no Encontro de Jovens foi confirmada.",
+    "categoria": "eventos",
+    "dataHora": "2026-08-08T10:12:00",
+    "lida": false
+  },
+  {
+    "id": "ntf_002",
+    "titulo": "Novo aviso publicado",
+    "mensagem": "Mudança no horário do culto de quarta.",
+    "categoria": "avisos",
+    "dataHora": "2026-08-07T18:05:00",
+    "lida": false
+  },
+  {
+    "id": "ntf_003",
+    "titulo": "Campanha do Agasalho",
+    "mensagem": "A campanha começou! Veja como participar.",
+    "categoria": "avisos",
+    "dataHora": "2026-08-05T09:02:00",
+    "lida": false
+  },
+  {
+    "id": "ntf_004",
+    "titulo": "Contribuição registrada",
+    "mensagem": "Recebemos sua contribuição. Obrigado!",
+    "categoria": "dizimos",
+    "dataHora": "2026-08-01T08:30:00",
+    "lida": true
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "avs_001",
+    "titulo": "Campanha do Agasalho",
+    "categoria": "campanhas",
+    "resumo": "Doe amor! Estamos arrecadando agasalhos até o dia 30/06.",
+    "conteudo": "Estamos arrecadando agasalhos em bom estado para as famílias atendidas pela nossa ação social. As doações podem ser entregues na secretaria da igreja de segunda a sexta.",
+    "imagemUrl": null,
+    "dataPublicacao": "2026-08-05T09:00:00",
+    "urgente": false
+  },
+  {
+    "id": "avs_002",
+    "titulo": "Batismo nas Águas",
+    "categoria": "institucional",
+    "resumo": "Inscrições abertas! Fale com a secretaria para mais informações.",
+    "conteudo": "As inscrições para a próxima turma de batismo estão abertas. Procure a secretaria para receber o material preparatório e agendar a entrevista.",
+    "imagemUrl": null,
+    "dataPublicacao": "2026-08-03T15:30:00",
+    "urgente": false
+  },
+  {
+    "id": "avs_003",
+    "titulo": "Mudança no horário do culto de quarta",
+    "categoria": "urgente",
+    "resumo": "A partir desta semana, o culto de quarta passa a começar às 20h.",
+    "conteudo": "Atenção: a partir desta semana o culto de quarta-feira passa a iniciar às 20h, para melhor atender quem vem direto do trabalho.",
+    "imagemUrl": null,
+    "dataPublicacao": "2026-08-07T18:00:00",
+    "urgente": true
+  }
+]
