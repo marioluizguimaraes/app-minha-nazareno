@@ -161,14 +161,22 @@ export default function HomeScreen({ navigation }: InicioScreenProps<'Home'>) {
         {/* Avisos (RF-006) */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Avisos</Text>
-          <TouchableOpacity style={styles.seeAll}>
+          <TouchableOpacity
+            style={styles.seeAll}
+            onPress={() => navigation.navigate('AvisosLista')}
+          >
             <Text style={styles.seeAllText}>Ver todos</Text>
             <Ionicons name="chevron-forward" size={16} color={colors.accentOlive} />
           </TouchableOpacity>
         </View>
         <View style={styles.avisosCard}>
           {avisos.map((aviso, index) => (
-            <AvisoItem key={aviso.id} aviso={aviso} ultimo={index === avisos.length - 1} />
+            <AvisoItem
+              key={aviso.id}
+              aviso={aviso}
+              ultimo={index === avisos.length - 1}
+              onPress={() => navigation.navigate('AvisoDetalhe', { avisoId: aviso.id })}
+            />
           ))}
         </View>
       </ScrollView>

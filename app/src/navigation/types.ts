@@ -35,6 +35,8 @@ export type InicioStackParamList = {
   AgendaLista: undefined;
   EventoDetalhe: { eventoId: string };
   MeusEventos: undefined;
+  AvisosLista: undefined;
+  AvisoDetalhe: { avisoId: string };
 };
 
 /**

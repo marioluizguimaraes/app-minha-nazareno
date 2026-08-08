@@ -72,6 +72,28 @@ export function dataLongaPorExtenso(iso: string) {
   return `${String(data.getDate()).padStart(2, '0')} de ${MESES_POR_EXTENSO[data.getMonth()]} de ${data.getFullYear()}`;
 }
 
+/**
+ * Parseia uma data-only ISO ("2026-08-20", sem horário) como meia-noite
+ * local, não UTC — `new Date("2026-08-20")` cairia no dia anterior em
+ * fusos negativos como o do Brasil (UTC-3).
+ */
+function dataLocalDeIsoCurto(isoData: string) {
+  const [ano, mes, dia] = isoData.split('-').map(Number);
+  return new Date(ano, mes - 1, dia);
+}
+
+/** Prazo sem ano, para textos como "Até 20 de Agosto". Recebe data-only ISO. */
+export function diaEMesPorExtenso(isoData: string) {
+  const data = dataLocalDeIsoCurto(isoData);
+  return `${data.getDate()} de ${MESES_POR_EXTENSO[data.getMonth()]}`;
+}
+
+/** Prazo com ano, para textos como "Inscrições até 20 de Agosto de 2026". */
+export function diaMesAnoPorExtenso(isoData: string) {
+  const data = dataLocalDeIsoCurto(isoData);
+  return `${data.getDate()} de ${MESES_POR_EXTENSO[data.getMonth()]} de ${data.getFullYear()}`;
+}
+
 /** Duração em "MM:SS" ou "H:MM:SS", usada em áudio e vídeo. */
 export function duracao(segundos: number) {
   const h = Math.floor(segundos / 3600);

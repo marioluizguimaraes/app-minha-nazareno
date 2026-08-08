@@ -88,7 +88,7 @@ export default function PerfilScreen({ navigation }: AppTabScreenProps<'Perfil'>
           <TouchableOpacity
             accessibilityRole="button"
             accessibilityLabel="Configurações"
-            onPress={() => emBreve('Preferências de Notificação', 'Fase 9')}
+            onPress={() => emBreve('Preferências de Notificação', 'Fase 10')}
           >
             <Ionicons name="settings-outline" size={26} color={colors.accentOlive} />
           </TouchableOpacity>
@@ -169,7 +169,7 @@ export default function PerfilScreen({ navigation }: AppTabScreenProps<'Perfil'>
           <OpcaoItem
             label="Notificações"
             icon="notifications-outline"
-            onPress={() => emBreve('Preferências de Notificação', 'Fase 9')}
+            onPress={() => emBreve('Preferências de Notificação', 'Fase 10')}
           />
           <OpcaoItem
             label="Privacidade e Segurança"
