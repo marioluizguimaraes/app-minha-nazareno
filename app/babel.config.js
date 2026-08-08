@@ -11,7 +11,9 @@ module.exports = function (api) {
           alias: {
             '@': './src',
             '@components': './src/components',
+            '@contexts': './src/contexts',
             '@screens': './src/screens',
+            '@mocks': './src/mocks',
             '@services': './src/services',
             '@utils': './src/utils',
             '@constants': './src/constants',
