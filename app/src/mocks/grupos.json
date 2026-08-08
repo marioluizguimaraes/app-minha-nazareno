@@ -1,0 +1,44 @@
+[
+  {
+    "id": "grp_001",
+    "nome": "Célula Vida Nova",
+    "categoria": "Célula de Bairro",
+    "liderIds": ["usr_010"],
+    "diaSemana": 4,
+    "horario": "20:00",
+    "bairro": "Neópolis",
+    "faixaEtaria": "adultos",
+    "imagemUrl": null,
+    "descricao": "Encontro semanal de comunhão e estudo da Palavra no bairro.",
+    "aceitaNovosMembros": true,
+    "membroIds": ["usr_001"]
+  },
+  {
+    "id": "grp_002",
+    "nome": "Casais em Aliança",
+    "categoria": "Grupo de Casais",
+    "liderIds": ["usr_011", "usr_012"],
+    "diaSemana": 6,
+    "horario": "19:30",
+    "bairro": "Capim Macio",
+    "faixaEtaria": "casais",
+    "imagemUrl": null,
+    "descricao": "Grupo voltado ao fortalecimento de casamentos à luz da Palavra.",
+    "aceitaNovosMembros": true,
+    "membroIds": ["usr_001"]
+  },
+  {
+    "id": "grp_003",
+    "nome": "Jovens Ousados",
+    "categoria": "Grupo de Jovens",
+    "liderIds": ["usr_013"],
+    "diaSemana": 5,
+    "horario": "20:00",
+    "bairro": "Ponta Negra",
+    "faixaEtaria": "jovens",
+    "imagemUrl": null,
+    "descricao": "Comunhão, louvor e discipulado para a juventude da igreja.",
+    "aceitaNovosMembros": true,
+    "membroIds": []
+  }
+]
