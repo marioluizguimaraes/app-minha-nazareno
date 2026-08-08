@@ -3,18 +3,48 @@
     "name": "Minha Nazareno",
     "slug": "app-minha-nazareno",
     "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "minha-nazareno",
+    "newArchEnabled": true,
     "assetBundlePatterns": ["**/*"],
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#FAF7F2"
+    },
     "ios": {
-      "supportsTabletMode": true,
-      "bundleIdentifier": "com.minhaNazareno.app"
+      "supportsTabletMode": false,
+      "bundleIdentifier": "com.minhaNazareno.app",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Use sua biometria para entrar no app com segurança."
+      }
     },
     "android": {
       "package": "com.minhaNazareno.app",
-      "versionCode": 1
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#FAF7F2"
+      }
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
     },
-    "platforms": ["ios", "android", "web"]
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Use sua biometria para entrar no app com segurança."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#FAF7F2",
+          "sounds": []
+        }
+      ]
+    ]
   }
 }

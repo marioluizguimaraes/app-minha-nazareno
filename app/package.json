@@ -1,32 +1,41 @@
 {
   "name": "app-minha-nazareno",
   "version": "1.0.0",
-  "description": "Um aplicativo feito para aproximar a igreja da vida de cada membro.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "lint": "eslint . --ext .ts,.tsx",
+    "type-check": "tsc --noEmit"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/marioluizguimaraes/app-minha-nazareno.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/marioluizguimaraes/app-minha-nazareno/issues"
-  },
-  "homepage": "https://github.com/marioluizguimaraes/app-minha-nazareno#readme",
   "dependencies": {
+    "@react-native-async-storage/async-storage": "^2.1.0",
     "@react-navigation/bottom-tabs": "^7.18.16",
     "@react-navigation/native": "^7.3.16",
     "@react-navigation/stack": "^7.10.22",
-    "axios": "^1.19.0",
+    "axios": "^1.9.0",
     "expo": "^57.0.11",
-    "expo-status-bar": "^57.0.1",
-    "react": "^19.2.8",
-    "react-native": "^0.86.2",
-    "react-native-safe-area-context": "^5.8.1",
-    "react-native-screens": "^4.27.0"
+    "expo-local-authentication": "^15.0.0",
+    "expo-notifications": "^0.31.0",
+    "expo-secure-store": "^14.0.0",
+    "expo-splash-screen": "^0.29.0",
+    "expo-status-bar": "^2.2.3",
+    "react": "^19.0.0",
+    "react-native": "0.79.5",
+    "react-native-gesture-handler": "^2.24.0",
+    "react-native-reanimated": "^3.17.5",
+    "react-native-safe-area-context": "^5.4.0",
+    "react-native-screens": "^4.10.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@types/react": "~19.0.10",
+    "babel-plugin-module-resolver": "^5.0.2",
+    "eslint": "^9.18.0",
+    "eslint-config-expo": "^9.2.0",
+    "prettier": "^3.4.2",
+    "typescript": "~5.8.3"
   }
 }

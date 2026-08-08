@@ -1,10 +1,27 @@
 # Dependencies
 app/node_modules
 
+# Expo
+app/.expo
+app/dist
+app/web-build
+
 # Environment
 .env
 .env.local
 .env.*.local
+app/.env
+app/.env.local
+app/.env.*.local
+
+# Native builds
+app/android
+app/ios
+app/*.jks
+app/*.p8
+app/*.p12
+app/*.key
+app/*.mobileprovision
 
 # IDE
 .vscode
@@ -13,8 +30,6 @@ app/node_modules
 *.swo
 *~
 .DS_Store
-
-# OS
 Thumbs.db
 
 # Logs
