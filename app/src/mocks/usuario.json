@@ -1,0 +1,11 @@
+{
+  "id": "usr_001",
+  "nome": "Ana Beatriz Souza",
+  "email": "ana.souza@exemplo.com",
+  "telefone": "(84) 99999-9999",
+  "fotoUrl": null,
+  "dataNascimento": "1994-03-22",
+  "dataCadastro": "2026-08-08T12:00:00",
+  "telefoneVerificado": false,
+  "biometriaAtiva": false
+}

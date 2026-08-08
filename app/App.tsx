@@ -2,7 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { View } from 'react-native';
-import CadastroDadosScreen from '@screens/CadastroDadosScreen';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { NavigationContainer } from '@react-navigation/native';
+import { RootNavigator } from '@navigation/RootNavigator';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -31,10 +33,13 @@ export default function App() {
   if (!appReady) return null;
 
   return (
-    <View style={{ flex: 1 }} onLayout={onLayoutRootView}>
-      <StatusBar style="dark" />
-      {/* Tela única por enquanto; trocar por <Navigation /> quando houver mais telas */}
-      <CadastroDadosScreen />
-    </View>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <View style={{ flex: 1 }} onLayout={onLayoutRootView}>
+        <StatusBar style="dark" />
+        <NavigationContainer>
+          <RootNavigator />
+        </NavigationContainer>
+      </View>
+    </GestureHandlerRootView>
   );
 }

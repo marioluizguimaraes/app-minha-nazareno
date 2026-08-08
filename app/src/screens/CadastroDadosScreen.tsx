@@ -2,93 +2,30 @@ import { useState } from 'react';
 import {
   View,
   Text,
-  TextInput,
   TouchableOpacity,
   ScrollView,
   StyleSheet,
-  SafeAreaView,
   KeyboardAvoidingView,
   Platform,
-  ImageBackground,
+  Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { AuthBackground, BackButton, Button, Card, Input, StepIndicator } from '@components/index';
+import { colors, spacing, fontSize, radius, PASSOS_CADASTRO } from '@constants/index';
+import { criarUsuario } from '@services/usuarioService';
+import type { CadastroScreenProps } from '@navigation/types';
 
-const COLORS = {
-  background: '#F5EFE6',
-  card: '#FFFFFF',
-  inputBg: '#F0EBE1',
-  iconBg: '#EBE0CE',
-  primary: '#4A5C1A',
-  text: '#1A1A0F',
-  textSecondary: '#8A8580',
-  stepInactive: '#D8D2C8',
-  border: '#E0D8CC',
-  white: '#FFFFFF',
-};
-
-const STEPS = ['Dados', 'Contato', 'Segurança'];
-
-interface InputFieldProps {
-  label: string;
-  icon: keyof typeof Ionicons.glyphMap;
-  placeholder: string;
-  value: string;
-  onChangeText: (t: string) => void;
-  secureTextEntry?: boolean;
-  keyboardType?: 'default' | 'email-address' | 'phone-pad';
-  onToggleSecure?: () => void;
-  showSecure?: boolean;
-}
-
-function InputField({
-  label,
-  icon,
-  placeholder,
-  value,
-  onChangeText,
-  secureTextEntry,
-  keyboardType = 'default',
-  onToggleSecure,
-  showSecure,
-}: InputFieldProps) {
-  return (
-    <View style={styles.fieldWrapper}>
-      <Text style={styles.fieldLabel}>{label}</Text>
-      <View style={styles.inputRow}>
-        <View style={styles.iconContainer}>
-          <Ionicons name={icon} size={20} color={COLORS.text} />
-        </View>
-        <TextInput
-          style={styles.textInput}
-          placeholder={placeholder}
-          placeholderTextColor={COLORS.textSecondary}
-          value={value}
-          onChangeText={onChangeText}
-          secureTextEntry={secureTextEntry && !showSecure}
-          keyboardType={keyboardType}
-          autoCapitalize="none"
-        />
-        {onToggleSecure && (
-          <TouchableOpacity onPress={onToggleSecure} style={styles.eyeButton}>
-            <Ionicons
-              name={showSecure ? 'eye-outline' : 'eye-off-outline'}
-              size={20}
-              color={COLORS.textSecondary}
-            />
-          </TouchableOpacity>
-        )}
-      </View>
-    </View>
-  );
-}
-
-export default function CadastroDadosScreen({ navigation }: any) {
+/**
+ * Cadastro — Etapa 1 "Dados" (RF-010).
+ * Acesso: link "Cadastre-se" no Login · Navega para: Verificação de Telefone.
+ */
+export default function CadastroDadosScreen({ navigation }: CadastroScreenProps<'CadastroDados'>) {
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [telefone, setTelefone] = useState('');
   const [senha, setSenha] = useState('');
-  const [mostrarSenha, setMostrarSenha] = useState(false);
   const [aceiteTermos, setAceiteTermos] = useState(false);
+  const [enviando, setEnviando] = useState(false);
 
   function formatarTelefone(value: string) {
     const digits = value.replace(/\D/g, '').slice(0, 11);
@@ -97,312 +34,183 @@ export default function CadastroDadosScreen({ navigation }: any) {
     return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
   }
 
+  const podeAvancar = aceiteTermos && Boolean(nome && email && telefone && senha);
+
+  async function handleCriarConta() {
+    setEnviando(true);
+    try {
+      const usuario = await criarUsuario({ nome, email, telefone, senha });
+      navigation.navigate('VerificacaoTelefone', { telefone: usuario.telefone });
+    } catch (error) {
+      Alert.alert('Não foi possível criar sua conta', (error as Error).message);
+    } finally {
+      setEnviando(false);
+    }
+  }
+
   return (
-    <ImageBackground
-      source={require('../../assets/images/bg/bg-cadastro.png')}
-      style={styles.background}
-      resizeMode="cover"
-    >
-      <SafeAreaView style={styles.safe}>
-        <KeyboardAvoidingView
-          style={{ flex: 1 }}
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    <AuthBackground>
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <ScrollView
+          contentContainerStyle={styles.scroll}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
         >
-          <ScrollView
-            contentContainerStyle={styles.scroll}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
+          <BackButton onPress={() => navigation.goBack()} />
+
+          <Text style={styles.title}>Criar sua conta</Text>
+          <Text style={styles.subtitle}>Faça parte da nossa comunidade</Text>
+
+          <View style={styles.steps}>
+            <StepIndicator steps={PASSOS_CADASTRO} currentStep={0} />
+          </View>
+
+          <Card>
+            <Input
+              label="Nome completo"
+              icon="person-outline"
+              placeholder="Digite seu nome"
+              value={nome}
+              onChangeText={setNome}
+              autoCapitalize="words"
+            />
+            <Input
+              label="E-mail"
+              icon="mail-outline"
+              placeholder="seu@email.com"
+              value={email}
+              onChangeText={setEmail}
+              keyboardType="email-address"
+            />
+            <Input
+              label="Telefone / WhatsApp"
+              icon="call-outline"
+              placeholder="(84) 99999-9999"
+              value={telefone}
+              onChangeText={(t) => setTelefone(formatarTelefone(t))}
+              keyboardType="phone-pad"
+            />
+            <Input
+              label="Senha"
+              icon="lock-closed-outline"
+              placeholder="••••••••••"
+              value={senha}
+              onChangeText={setSenha}
+              secure
+            />
+          </Card>
+
+          <TouchableOpacity
+            style={styles.termsRow}
+            onPress={() => setAceiteTermos((v) => !v)}
+            activeOpacity={0.7}
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: aceiteTermos }}
           >
-            {/* Botão voltar */}
-            <TouchableOpacity style={styles.backButton} onPress={() => navigation?.goBack()}>
-              <Ionicons name="arrow-back" size={20} color={COLORS.text} />
-            </TouchableOpacity>
-
-            {/* Cabeçalho */}
-            <Text style={styles.title}>Criar sua conta</Text>
-            <Text style={styles.subtitle}>Faça parte da nossa comunidade</Text>
-
-            {/* Indicador de etapas */}
-            <View style={styles.stepsContainer}>
-              {STEPS.map((step, index) => (
-                <View key={step} style={styles.stepItem}>
-                  <View
-                    style={[
-                      styles.stepBar,
-                      index === 0 ? styles.stepBarActive : styles.stepBarInactive,
-                    ]}
-                  />
-                  <Text
-                    style={[
-                      styles.stepLabel,
-                      index === 0 ? styles.stepLabelActive : styles.stepLabelInactive,
-                    ]}
-                  >
-                    {step}
-                  </Text>
-                </View>
-              ))}
+            <View style={[styles.checkbox, aceiteTermos && styles.checkboxChecked]}>
+              {aceiteTermos && <Ionicons name="checkmark" size={14} color={colors.textOnDark} />}
             </View>
+            <Text style={styles.termsText}>
+              Li e aceito os <Text style={styles.termsLink}>Termos de Uso</Text> e a{' '}
+              <Text style={styles.termsLink}>Política de Privacidade</Text>
+            </Text>
+          </TouchableOpacity>
 
-            {/* Card do formulário */}
-            <View style={styles.card}>
-              <InputField
-                label="Nome completo"
-                icon="person-outline"
-                placeholder="Digite seu nome"
-                value={nome}
-                onChangeText={setNome}
-              />
-              <InputField
-                label="E-mail"
-                icon="mail-outline"
-                placeholder="seu@email.com"
-                value={email}
-                onChangeText={setEmail}
-                keyboardType="email-address"
-              />
-              <InputField
-                label="Telefone / WhatsApp"
-                icon="call-outline"
-                placeholder="(84) 99999-9999"
-                value={telefone}
-                onChangeText={(t) => setTelefone(formatarTelefone(t))}
-                keyboardType="phone-pad"
-              />
-              <InputField
-                label="Senha"
-                icon="lock-closed-outline"
-                placeholder="••••••••••"
-                value={senha}
-                onChangeText={setSenha}
-                secureTextEntry
-                showSecure={mostrarSenha}
-                onToggleSecure={() => setMostrarSenha((v) => !v)}
-              />
-            </View>
+          <View style={styles.action}>
+            <Button
+              label="Criar Conta"
+              icon="arrow-forward"
+              disabled={!podeAvancar}
+              loading={enviando}
+              onPress={handleCriarConta}
+            />
+          </View>
 
-            {/* Checkbox de termos */}
-            <TouchableOpacity
-              style={styles.termsRow}
-              onPress={() => setAceiteTermos((v) => !v)}
-              activeOpacity={0.7}
-            >
-              <View style={[styles.checkbox, aceiteTermos && styles.checkboxChecked]}>
-                {aceiteTermos && <Ionicons name="checkmark" size={14} color={COLORS.white} />}
-              </View>
-              <Text style={styles.termsText}>
-                Li e aceito os <Text style={styles.termsLink}>Termos de Uso</Text> e a{' '}
-                <Text style={styles.termsLink}>Política de Privacidade</Text>
-              </Text>
+          <View style={styles.footer}>
+            <Text style={styles.footerText}>Já tem uma conta? </Text>
+            <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+              <Text style={styles.footerLink}>Entrar</Text>
             </TouchableOpacity>
-
-            {/* Botão Criar Conta */}
-            <TouchableOpacity
-              style={[styles.button, !aceiteTermos && styles.buttonDisabled]}
-              disabled={!aceiteTermos}
-              activeOpacity={0.85}
-            >
-              <Text style={styles.buttonText}>Criar Conta</Text>
-              <Ionicons name="arrow-forward" size={20} color={COLORS.white} />
-            </TouchableOpacity>
-
-            {/* Rodapé */}
-            <View style={styles.footer}>
-              <Text style={styles.footerText}>Já tem uma conta? </Text>
-              <TouchableOpacity onPress={() => navigation?.navigate('Login')}>
-                <Text style={styles.footerLink}>Entrar</Text>
-              </TouchableOpacity>
-            </View>
-          </ScrollView>
-        </KeyboardAvoidingView>
-      </SafeAreaView>
-    </ImageBackground>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </AuthBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  background: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
-  safe: {
+  flex: {
     flex: 1,
   },
   scroll: {
     flexGrow: 1,
-    paddingHorizontal: 24,
-    paddingBottom: 40,
-  },
-  backButton: {
-    marginTop: 16,
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: COLORS.white,
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 3,
+    paddingHorizontal: spacing.xl,
+    paddingBottom: spacing['2xl'],
   },
   title: {
-    marginTop: 20,
-    fontSize: 26,
+    marginTop: spacing.xl,
+    fontSize: fontSize['2xl'] + 2,
     fontWeight: '800',
-    color: COLORS.text,
+    color: colors.textPrimary,
     textAlign: 'center',
   },
   subtitle: {
-    marginTop: 6,
-    fontSize: 14,
-    color: COLORS.textSecondary,
+    marginTop: spacing.xs,
+    fontSize: fontSize.sm,
+    color: colors.textSecondary,
     textAlign: 'center',
   },
-  stepsContainer: {
-    flexDirection: 'row',
-    marginTop: 24,
-    gap: 10,
-  },
-  stepItem: {
-    flex: 1,
-    alignItems: 'center',
-    gap: 6,
-  },
-  stepBar: {
-    width: '100%',
-    height: 5,
-    borderRadius: 99,
-  },
-  stepBarActive: {
-    backgroundColor: COLORS.primary,
-  },
-  stepBarInactive: {
-    backgroundColor: COLORS.stepInactive,
-  },
-  stepLabel: {
-    fontSize: 12,
-  },
-  stepLabelActive: {
-    color: COLORS.primary,
-    fontWeight: '700',
-  },
-  stepLabelInactive: {
-    color: COLORS.textSecondary,
-  },
-  card: {
-    marginTop: 24,
-    backgroundColor: COLORS.white,
-    borderRadius: 20,
-    padding: 20,
-    gap: 16,
-    shadowColor: '#000',
-    shadowOpacity: 0.06,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 4,
-  },
-  fieldWrapper: {
-    gap: 6,
-  },
-  fieldLabel: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: COLORS.text,
-  },
-  inputRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLORS.inputBg,
-    borderRadius: 12,
-    overflow: 'hidden',
-  },
-  iconContainer: {
-    width: 48,
-    height: 52,
-    backgroundColor: COLORS.iconBg,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  textInput: {
-    flex: 1,
-    height: 52,
-    paddingHorizontal: 14,
-    fontSize: 15,
-    color: COLORS.text,
-  },
-  eyeButton: {
-    paddingHorizontal: 14,
-    height: 52,
-    justifyContent: 'center',
+  steps: {
+    marginTop: spacing.xl,
   },
   termsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 20,
-    gap: 10,
+    marginTop: spacing.xl,
+    gap: spacing.md,
   },
   checkbox: {
     width: 22,
     height: 22,
-    borderRadius: 4,
+    borderRadius: radius.sm,
     borderWidth: 2,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     justifyContent: 'center',
     alignItems: 'center',
   },
   checkboxChecked: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.accentOlive,
+    borderColor: colors.accentOlive,
   },
   termsText: {
     flex: 1,
-    fontSize: 13,
-    color: COLORS.text,
+    fontSize: fontSize.xs + 1,
+    color: colors.textPrimary,
     lineHeight: 20,
   },
   termsLink: {
-    color: COLORS.primary,
+    color: colors.accentOlive,
     fontWeight: '700',
   },
-  button: {
-    marginTop: 24,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: COLORS.primary,
-    borderRadius: 99,
-    height: 56,
-    gap: 10,
-    shadowColor: COLORS.primary,
-    shadowOpacity: 0.35,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 5,
-  },
-  buttonDisabled: {
-    opacity: 0.5,
-  },
-  buttonText: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: COLORS.white,
-    letterSpacing: 0.3,
+  action: {
+    marginTop: spacing.xl,
   },
   footer: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 24,
+    marginTop: spacing.xl,
   },
   footerText: {
-    fontSize: 14,
-    color: COLORS.textSecondary,
+    fontSize: fontSize.sm,
+    color: colors.textSecondary,
   },
   footerLink: {
-    fontSize: 14,
+    fontSize: fontSize.sm,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.textPrimary,
   },
 });
