@@ -145,7 +145,8 @@ export default function PerfilScreen({ navigation }: AppTabScreenProps<'Perfil'>
         ) : (
           <View style={styles.vazio}>
             <Text style={styles.vazioText}>
-              Você ainda não participa de nenhum grupo. Explore os pequenos grupos na aba Conectar.
+              Você ainda não participa de nenhum grupo. Explore os pequenos grupos no atalho da
+              tela Início.
             </Text>
           </View>
         )}

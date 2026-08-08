@@ -16,13 +16,13 @@ const ICONES: Record<
   [keyof typeof Ionicons.glyphMap, keyof typeof Ionicons.glyphMap]
 > = {
   Inicio: ['home', 'home-outline'],
-  Conectar: ['people', 'people-outline'],
+  Servir: ['hand-left', 'hand-left-outline'],
   Conteudos: ['play-circle', 'play-circle-outline'],
   Dizimos: ['heart', 'heart-outline'],
   Perfil: ['person', 'person-outline'],
 };
 
-const ConectarScreen = () => <EmBreveScreen titulo="Conectar" fase="Fase 4" />;
+const ServirScreen = () => <EmBreveScreen titulo="Servir" fase="Fase 5" />;
 
 /** Bottom Tab Bar — 5 abas fixas (RF-007, seção 2.1). */
 export function AppTabs() {
@@ -44,7 +44,7 @@ export function AppTabs() {
       })}
     >
       <Tab.Screen name="Inicio" component={InicioNavigator} options={{ title: 'Início' }} />
-      <Tab.Screen name="Conectar" component={ConectarScreen} />
+      <Tab.Screen name="Servir" component={ServirScreen} />
       <Tab.Screen
         name="Conteudos"
         component={ConteudosNavigator}

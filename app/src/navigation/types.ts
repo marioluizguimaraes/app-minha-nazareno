@@ -19,7 +19,7 @@ export type RootStackParamList = {
 /** As 5 abas principais (seção 2.1 dos requisitos). */
 export type AppTabParamList = {
   Inicio: NavigatorScreenParams<InicioStackParamList> | undefined;
-  Conectar: undefined;
+  Servir: undefined;
   Conteudos: NavigatorScreenParams<ConteudosStackParamList> | undefined;
   Dizimos: NavigatorScreenParams<DizimosStackParamList> | undefined;
   Perfil: undefined;
