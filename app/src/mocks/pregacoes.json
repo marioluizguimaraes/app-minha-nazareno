@@ -1,0 +1,225 @@
+[
+  {
+    "id": "prg_001",
+    "titulo": "O Poder da Gratidão",
+    "pregadorId": "usr_010",
+    "dataPregacao": "2026-08-03",
+    "contexto": "Culto de Celebração",
+    "tags": [
+      "Gratidão",
+      "Vida Cristã"
+    ],
+    "tempoLeituraMin": 18,
+    "passagemBase": "Filipenses 4:6-7",
+    "passagens": [
+      "Filipenses 4:6-7",
+      "Salmos 100:4",
+      "1 Tessalonicenses 5:18"
+    ],
+    "videoUrl": null,
+    "videoDuracaoSegundos": null,
+    "thumbnailUrl": null,
+    "corpo": [
+      {
+        "tipo": "paragrafo",
+        "texto": "A gratidão é muito mais do que um sentimento passageiro. É uma escolha diária que transforma nossa perspectiva, fortalece nossa fé e alinha nosso coração com o propósito de Deus."
+      },
+      {
+        "tipo": "subtitulo",
+        "texto": "Por que a gratidão transforma"
+      },
+      {
+        "tipo": "paragrafo",
+        "texto": "Quando somos gratos, reconhecemos que tudo o que temos vem das mãos de Deus. A gratidão nos tira do foco em nós mesmos e nos leva a enxergar o cuidado e a bondade do Senhor em cada detalhe da vida."
+      },
+      {
+        "tipo": "citacao",
+        "texto": "Não andeis ansiosos por coisa alguma; antes, em tudo, sejam conhecidas diante de Deus as vossas petições, pela oração e pela súplica, com ações de graças.",
+        "referencia": "Filipenses 4:6-7"
+      },
+      {
+        "tipo": "paragrafo",
+        "texto": "Deus não apenas nos ouve, Ele se importa. Ele cuida de nós. E quando cultivamos um coração grato, encontramos paz, mesmo em meio às tempestades."
+      },
+      {
+        "tipo": "subtitulo",
+        "texto": "Gratidão em tempos difíceis"
+      },
+      {
+        "tipo": "paragrafo",
+        "texto": "Ser grato não significa ignorar as lutas, mas confiar que Deus está conosco em cada uma delas. A gratidão nos dá força para continuar, esperança para não desistir e fé para crer no amanhã."
+      },
+      {
+        "tipo": "paragrafo",
+        "texto": "Paulo e Silas, mesmo presos, escolheram louvar e agradecer. E o céu se abriu. A gratidão tem poder!"
+      }
+    ],
+    "paraRefletir": "Em que área da sua vida você pode escolher ser grato hoje, mesmo que as circunstâncias não tenham mudado?"
+  },
+  {
+    "id": "prg_002",
+    "titulo": "Andando em Santidade",
+    "pregadorId": "usr_014",
+    "dataPregacao": "2026-07-27",
+    "contexto": "Culto de Edificação",
+    "tags": [
+      "Discipulado",
+      "Santidade"
+    ],
+    "tempoLeituraMin": 18,
+    "passagemBase": "1 Pedro 1:15-16",
+    "passagens": [
+      "1 Pedro 1:15-16",
+      "Romanos 12:1-2",
+      "Efésios 5:1-8"
+    ],
+    "videoUrl": "https://exemplo.com/videos/andando-em-santidade.mp4",
+    "videoDuracaoSegundos": 2292,
+    "thumbnailUrl": null,
+    "corpo": [
+      {
+        "tipo": "paragrafo",
+        "texto": "Deus nos chama para uma vida separada para Ele. Andar em santidade não é sobre perfeição, mas sobre direção: escolher a vontade de Deus todos os dias, com o coração rendido e transformado."
+      },
+      {
+        "tipo": "subtitulo",
+        "texto": "Santidade: o chamado de Deus"
+      },
+      {
+        "tipo": "paragrafo",
+        "texto": "Desde o início, Deus nos chamou para sermos santos, porque Ele é santo. Não fomos salvos apenas para sermos perdoados, mas para sermos transformados à imagem de Cristo."
+      },
+      {
+        "tipo": "citacao",
+        "texto": "Assim como é santo aquele que vos chamou, sede vós também santos em toda a vossa maneira de viver.",
+        "referencia": "1 Pedro 1:15-16"
+      },
+      {
+        "tipo": "paragrafo",
+        "texto": "Santidade é viver de forma que nossas escolhas, palavras e atitudes reflitam quem Deus é. É separar o que nos afasta e abraçar o que nos aproxima dEle."
+      },
+      {
+        "tipo": "subtitulo",
+        "texto": "Santidade no dia a dia"
+      },
+      {
+        "tipo": "paragrafo",
+        "texto": "É nas pequenas escolhas que nossa santidade é construída: no falar, no olhar, nas relações, no trabalho e até nos pensamentos. Deus nos capacita para dizer não ao pecado e sim à justiça."
+      }
+    ],
+    "paraRefletir": "Em que área da sua vida você precisa se render mais a Deus para viver em santidade?"
+  },
+  {
+    "id": "prg_003",
+    "titulo": "A Restauração da Família",
+    "pregadorId": "usr_015",
+    "dataPregacao": "2026-07-20",
+    "contexto": "Culto da Família",
+    "tags": [
+      "Família",
+      "Restauração"
+    ],
+    "tempoLeituraMin": 16,
+    "passagemBase": "Malaquias 4:6",
+    "passagens": [
+      "Malaquias 4:6",
+      "Efésios 6:1-4",
+      "Josué 24:15"
+    ],
+    "videoUrl": "https://exemplo.com/videos/restauracao-da-familia.mp4",
+    "videoDuracaoSegundos": 2010,
+    "thumbnailUrl": null,
+    "corpo": [
+      {
+        "tipo": "paragrafo",
+        "texto": "Deus tem um projeto para a família, e Ele não desistiu da sua. A restauração começa quando alguém decide se aproximar primeiro."
+      },
+      {
+        "tipo": "subtitulo",
+        "texto": "Corações que se voltam"
+      },
+      {
+        "tipo": "paragrafo",
+        "texto": "A promessa de Malaquias fala de corações que se voltam — dos pais para os filhos e dos filhos para os pais. Restauração é movimento, não espera passiva."
+      },
+      {
+        "tipo": "citacao",
+        "texto": "E converterá o coração dos pais aos filhos, e o coração dos filhos a seus pais.",
+        "referencia": "Malaquias 4:6"
+      }
+    ],
+    "paraRefletir": "Que primeiro passo você pode dar hoje na direção de alguém da sua família?"
+  },
+  {
+    "id": "prg_004",
+    "titulo": "Confiança em Meio à Tempestade",
+    "pregadorId": "usr_010",
+    "dataPregacao": "2026-07-12",
+    "contexto": "Culto de Celebração",
+    "tags": [
+      "Fé",
+      "Esperança"
+    ],
+    "tempoLeituraMin": 15,
+    "passagemBase": "Salmos 46:1-3",
+    "passagens": [
+      "Salmos 46:1-3",
+      "Marcos 4:35-41"
+    ],
+    "videoUrl": null,
+    "videoDuracaoSegundos": null,
+    "thumbnailUrl": null,
+    "corpo": [
+      {
+        "tipo": "paragrafo",
+        "texto": "Tempestades chegam para todos. A diferença não está em evitá-las, mas em quem está no barco conosco."
+      },
+      {
+        "tipo": "subtitulo",
+        "texto": "Deus é refúgio presente"
+      },
+      {
+        "tipo": "paragrafo",
+        "texto": "O salmista não diz que Deus é um refúgio distante, mas um socorro bem presente na angústia. Presente significa aqui, agora, no meio do vento."
+      },
+      {
+        "tipo": "citacao",
+        "texto": "Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.",
+        "referencia": "Salmos 46:1"
+      }
+    ],
+    "paraRefletir": "Que tempestade você precisa entregar a Deus nesta semana?"
+  },
+  {
+    "id": "prg_005",
+    "titulo": "Vivendo em Comunhão",
+    "pregadorId": "usr_010",
+    "dataPregacao": "2026-08-03",
+    "contexto": "Culto de Edificação",
+    "tags": [
+      "Comunhão",
+      "Igreja"
+    ],
+    "tempoLeituraMin": 14,
+    "passagemBase": "Atos 2:42-47",
+    "passagens": [
+      "Atos 2:42-47",
+      "Hebreus 10:24-25"
+    ],
+    "videoUrl": null,
+    "videoDuracaoSegundos": null,
+    "thumbnailUrl": null,
+    "corpo": [
+      {
+        "tipo": "paragrafo",
+        "texto": "A igreja primitiva cresceu porque viveu junta de verdade: partindo o pão, orando e compartilhando a vida."
+      },
+      {
+        "tipo": "citacao",
+        "texto": "E perseveravam na doutrina dos apóstolos, e na comunhão, e no partir do pão, e nas orações.",
+        "referencia": "Atos 2:42"
+      }
+    ],
+    "paraRefletir": "Como você tem contribuído para a comunhão da sua igreja?"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "usr_010",
+    "nome": "Marcos Silva",
+    "titulo": "Pastor",
+    "fotoUrl": null,
+    "papel": "lider"
+  },
+  {
+    "id": "usr_011",
+    "nome": "Pedro Costa",
+    "titulo": null,
+    "fotoUrl": null,
+    "papel": "lider"
+  },
+  {
+    "id": "usr_012",
+    "nome": "Ana Costa",
+    "titulo": null,
+    "fotoUrl": null,
+    "papel": "lider"
+  },
+  {
+    "id": "usr_013",
+    "nome": "Juliana Alves",
+    "titulo": null,
+    "fotoUrl": null,
+    "papel": "lider"
+  },
+  {
+    "id": "usr_014",
+    "nome": "Juliana Ferreira",
+    "titulo": "Pra.",
+    "fotoUrl": null,
+    "papel": "pregador"
+  },
+  {
+    "id": "usr_015",
+    "nome": "Lucas Andrade",
+    "titulo": "Pastor",
+    "fotoUrl": null,
+    "papel": "pregador"
+  }
+]

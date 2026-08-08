@@ -1,0 +1,98 @@
+[
+  {
+    "id": "ser_001",
+    "titulo": "Fé em Ação",
+    "descricao": "Uma jornada de 8 capítulos sobre como colocar a fé em prática no dia a dia",
+    "imagemUrl": null,
+    "capitulos": [
+      { "numero": 1, "titulo": "O que é fé?", "tempoLeituraMin": 6 },
+      { "numero": 2, "titulo": "Fé e confiança", "tempoLeituraMin": 7 },
+      { "numero": 3, "titulo": "Fé que transforma", "tempoLeituraMin": 8 },
+      { "numero": 4, "titulo": "Fé em tempos difíceis", "tempoLeituraMin": 9 },
+      { "numero": 5, "titulo": "Fé e obediência", "tempoLeituraMin": 8 },
+      { "numero": 6, "titulo": "Fé em comunidade", "tempoLeituraMin": 7 },
+      { "numero": 7, "titulo": "Fé que sustenta", "tempoLeituraMin": 6 },
+      { "numero": 8, "titulo": "Vivendo pela fé", "tempoLeituraMin": 8 }
+    ]
+  },
+  {
+    "id": "ser_002",
+    "titulo": "Salmos de Davi",
+    "descricao": "Dez encontros com os salmos que marcaram a caminhada de Davi com Deus",
+    "imagemUrl": null,
+    "capitulos": [
+      { "numero": 1, "titulo": "O Senhor é meu pastor", "tempoLeituraMin": 7 },
+      { "numero": 2, "titulo": "Clamor na angústia", "tempoLeituraMin": 6 },
+      { "numero": 3, "titulo": "Coração quebrantado", "tempoLeituraMin": 8 },
+      { "numero": 4, "titulo": "Refúgio e fortaleza", "tempoLeituraMin": 7 },
+      { "numero": 5, "titulo": "Louvor em toda hora", "tempoLeituraMin": 6 },
+      { "numero": 6, "titulo": "Espera no Senhor", "tempoLeituraMin": 7 },
+      { "numero": 7, "titulo": "Perdão e restauração", "tempoLeituraMin": 8 },
+      { "numero": 8, "titulo": "A bondade que persegue", "tempoLeituraMin": 6 },
+      { "numero": 9, "titulo": "Confiança sem medo", "tempoLeituraMin": 7 },
+      { "numero": 10, "titulo": "Alegria na presença", "tempoLeituraMin": 6 }
+    ]
+  },
+  {
+    "id": "ser_003",
+    "titulo": "Provérbios para Hoje",
+    "descricao": "Sabedoria prática de Provérbios aplicada às decisões do cotidiano",
+    "imagemUrl": null,
+    "capitulos": [
+      { "numero": 1, "titulo": "O princípio da sabedoria", "tempoLeituraMin": 6 },
+      { "numero": 2, "titulo": "Palavras que curam", "tempoLeituraMin": 7 },
+      { "numero": 3, "titulo": "Trabalho e diligência", "tempoLeituraMin": 6 },
+      { "numero": 4, "titulo": "Amizades que edificam", "tempoLeituraMin": 7 },
+      { "numero": 5, "titulo": "Dinheiro e generosidade", "tempoLeituraMin": 8 },
+      { "numero": 6, "titulo": "Domínio próprio", "tempoLeituraMin": 6 },
+      { "numero": 7, "titulo": "O caminho do justo", "tempoLeituraMin": 7 }
+    ]
+  },
+  {
+    "id": "ser_004",
+    "titulo": "O Fruto do Espírito",
+    "descricao": "Seis capítulos sobre o caráter que o Espírito Santo produz em nós",
+    "imagemUrl": null,
+    "capitulos": [
+      { "numero": 1, "titulo": "Amor e alegria", "tempoLeituraMin": 7 },
+      { "numero": 2, "titulo": "Paz em meio ao caos", "tempoLeituraMin": 6 },
+      { "numero": 3, "titulo": "Longanimidade", "tempoLeituraMin": 8 },
+      { "numero": 4, "titulo": "Benignidade e bondade", "tempoLeituraMin": 6 },
+      { "numero": 5, "titulo": "Fidelidade e mansidão", "tempoLeituraMin": 7 },
+      { "numero": 6, "titulo": "Domínio próprio", "tempoLeituraMin": 6 }
+    ]
+  },
+  {
+    "id": "ser_005",
+    "titulo": "Nomes de Deus",
+    "descricao": "Conheça o caráter de Deus através dos nomes pelos quais Ele se revelou",
+    "imagemUrl": null,
+    "capitulos": [
+      { "numero": 1, "titulo": "El Shaddai", "tempoLeituraMin": 7 },
+      { "numero": 2, "titulo": "Jeová Jireh", "tempoLeituraMin": 6 },
+      { "numero": 3, "titulo": "Jeová Rafa", "tempoLeituraMin": 7 },
+      { "numero": 4, "titulo": "Jeová Shalom", "tempoLeituraMin": 6 },
+      { "numero": 5, "titulo": "Jeová Nissi", "tempoLeituraMin": 7 },
+      { "numero": 6, "titulo": "Jeová Rohi", "tempoLeituraMin": 6 },
+      { "numero": 7, "titulo": "Emanuel", "tempoLeituraMin": 8 },
+      { "numero": 8, "titulo": "Adonai", "tempoLeituraMin": 6 },
+      { "numero": 9, "titulo": "O Grande Eu Sou", "tempoLeituraMin": 7 }
+    ]
+  },
+  {
+    "id": "ser_006",
+    "titulo": "Parábolas de Jesus",
+    "descricao": "As histórias que Jesus contou e o que elas revelam sobre o Reino",
+    "imagemUrl": null,
+    "capitulos": [
+      { "numero": 1, "titulo": "O semeador", "tempoLeituraMin": 7 },
+      { "numero": 2, "titulo": "O filho pródigo", "tempoLeituraMin": 8 },
+      { "numero": 3, "titulo": "O bom samaritano", "tempoLeituraMin": 7 },
+      { "numero": 4, "titulo": "Os talentos", "tempoLeituraMin": 6 },
+      { "numero": 5, "titulo": "A ovelha perdida", "tempoLeituraMin": 6 },
+      { "numero": 6, "titulo": "O credor incompassivo", "tempoLeituraMin": 7 },
+      { "numero": 7, "titulo": "As dez virgens", "tempoLeituraMin": 6 },
+      { "numero": 8, "titulo": "O grão de mostarda", "tempoLeituraMin": 6 }
+    ]
+  }
+]

@@ -1,0 +1,153 @@
+[
+  {
+    "id": "dev_001",
+    "titulo": "A Fé que Move Montanhas",
+    "categoria": "Discipulado",
+    "tempoLeituraMin": 6,
+    "dataPublicacao": "2026-08-08",
+    "versiculoTexto": "Pois em verdade vos digo que, se tiverdes fé como um grão de mostarda, direis a este monte: 'Passa daqui para acolá', e ele passará; e nada vos será impossível.",
+    "versiculoReferencia": "Mateus 17:20",
+    "imagemUrl": null,
+    "audioUrl": null,
+    "audioDuracaoSegundos": 272,
+    "corpo": [
+      {
+        "tipo": "paragrafo",
+        "texto": "A fé é um dos maiores presentes que Deus nos deu. Ela não é apenas acreditar que algo pode acontecer, mas confiar plenamente no caráter e nas promessas de Deus, mesmo quando as circunstâncias dizem o contrário."
+      },
+      {
+        "tipo": "paragrafo",
+        "texto": "Assim como um pequeno grão de mostarda tem o poder de se tornar uma árvore, nossa fé, por menor que pareça, tem um potencial infinito quando está nas mãos do Senhor."
+      },
+      { "tipo": "subtitulo", "texto": "O que significa ter fé?" },
+      {
+        "tipo": "paragrafo",
+        "texto": "Ter fé é confiar que Deus está no controle, mesmo quando não entendemos o que está acontecendo. É escolher descansar nas promessas dEle e agir com coragem, sabendo que Ele é fiel para cumprir o que disse."
+      },
+      {
+        "tipo": "paragrafo",
+        "texto": "Quando caminhamos pela fé, vemos o impossível se tornar possível. Deus não apenas ouve nossas orações — Ele age, transforma e faz infinitamente mais do que pedimos ou pensamos."
+      },
+      {
+        "tipo": "paragrafo",
+        "texto": "Hoje, lembre-se: sua fé tem poder. Dê o primeiro passo, confie e deixe Deus mover montanhas em seu caminho."
+      }
+    ],
+    "paraRefletir": "Em que área da sua vida você precisa exercitar mais fé hoje?"
+  },
+  {
+    "id": "dev_002",
+    "titulo": "O Perdão em Cristo",
+    "categoria": "Discipulado",
+    "tempoLeituraMin": 8,
+    "dataPublicacao": "2026-08-07",
+    "versiculoTexto": "Antes sede uns para com os outros benignos, misericordiosos, perdoando-vos uns aos outros, como também Deus vos perdoou em Cristo.",
+    "versiculoReferencia": "Efésios 4:32",
+    "imagemUrl": null,
+    "audioUrl": null,
+    "audioDuracaoSegundos": 340,
+    "corpo": [
+      {
+        "tipo": "paragrafo",
+        "texto": "Perdoar não é esquecer a dor, é entregar a Deus o direito de julgar. É uma escolha diária que liberta primeiro quem perdoa."
+      },
+      { "tipo": "subtitulo", "texto": "Perdoados para perdoar" },
+      {
+        "tipo": "paragrafo",
+        "texto": "A medida do nosso perdão nasce do perdão que recebemos. Quando lembramos o quanto fomos alcançados pela graça, perdoar deixa de ser um peso e passa a ser resposta."
+      }
+    ],
+    "paraRefletir": "Existe alguém que você ainda precisa perdoar?"
+  },
+  {
+    "id": "dev_003",
+    "titulo": "Vivendo em Comunhão",
+    "categoria": "Relacionamentos",
+    "tempoLeituraMin": 12,
+    "dataPublicacao": "2026-08-05",
+    "versiculoTexto": "E perseveravam na doutrina dos apóstolos, e na comunhão, e no partir do pão, e nas orações.",
+    "versiculoReferencia": "Atos 2:42",
+    "imagemUrl": null,
+    "audioUrl": null,
+    "audioDuracaoSegundos": 512,
+    "corpo": [
+      {
+        "tipo": "paragrafo",
+        "texto": "A vida cristã não foi desenhada para ser vivida sozinha. Fomos chamados para caminhar juntos, carregar cargas uns dos outros e crescer em comunidade."
+      },
+      { "tipo": "subtitulo", "texto": "Comunhão é mais que presença" },
+      {
+        "tipo": "paragrafo",
+        "texto": "Estar no mesmo lugar não é o mesmo que estar em comunhão. Comunhão envolve abertura, serviço e disposição para ser conhecido de verdade."
+      }
+    ],
+    "paraRefletir": "Com quem você tem caminhado de forma verdadeira?"
+  },
+  {
+    "id": "dev_004",
+    "titulo": "A Oração Segundo Jesus",
+    "categoria": "Oração",
+    "tempoLeituraMin": 10,
+    "dataPublicacao": "2026-08-03",
+    "versiculoTexto": "Portanto, vós orareis assim: Pai nosso, que estás nos céus, santificado seja o teu nome.",
+    "versiculoReferencia": "Mateus 6:9",
+    "imagemUrl": null,
+    "audioUrl": null,
+    "audioDuracaoSegundos": 430,
+    "corpo": [
+      {
+        "tipo": "paragrafo",
+        "texto": "Jesus não ensinou uma fórmula, mas um caminho: orar é antes de tudo relacionamento com o Pai."
+      },
+      { "tipo": "subtitulo", "texto": "Comece pelo Pai" },
+      {
+        "tipo": "paragrafo",
+        "texto": "Antes de qualquer pedido, a oração modelo começa reconhecendo quem Deus é. Isso reordena o coração e coloca cada pedido no lugar certo."
+      }
+    ],
+    "paraRefletir": "Como está a sua vida de oração nesta semana?"
+  },
+  {
+    "id": "dev_005",
+    "titulo": "Identidade em Cristo",
+    "categoria": "Discipulado",
+    "tempoLeituraMin": 7,
+    "dataPublicacao": "2026-08-01",
+    "versiculoTexto": "Mas vós sois a geração eleita, o sacerdócio real, a nação santa, o povo adquirido.",
+    "versiculoReferencia": "1 Pedro 2:9",
+    "imagemUrl": null,
+    "audioUrl": null,
+    "audioDuracaoSegundos": 298,
+    "corpo": [
+      {
+        "tipo": "paragrafo",
+        "texto": "Saber quem somos em Cristo muda a forma como enfrentamos o dia. Nossa identidade não vem do que fazemos, mas de quem Ele diz que somos."
+      },
+      { "tipo": "subtitulo", "texto": "Escolhidos, não aprovados por mérito" },
+      {
+        "tipo": "paragrafo",
+        "texto": "A eleição de Deus é graça. Não fomos escolhidos por sermos bons o bastante, mas para anunciarmos as virtudes daquele que nos chamou."
+      }
+    ],
+    "paraRefletir": "Que verdade sobre sua identidade você precisa lembrar hoje?"
+  },
+  {
+    "id": "dev_006",
+    "titulo": "A Oração que Transforma",
+    "categoria": "Oração",
+    "tempoLeituraMin": 6,
+    "dataPublicacao": "2026-07-29",
+    "versiculoTexto": "Muito pode, por sua eficácia, a súplica do justo.",
+    "versiculoReferencia": "Tiago 5:16",
+    "imagemUrl": null,
+    "audioUrl": null,
+    "audioDuracaoSegundos": 265,
+    "corpo": [
+      {
+        "tipo": "paragrafo",
+        "texto": "A oração não muda apenas circunstâncias: ela muda quem ora. É no lugar secreto que o coração é alinhado à vontade de Deus."
+      }
+    ],
+    "paraRefletir": "O que você tem levado a Deus em oração?"
+  }
+]

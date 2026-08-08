@@ -1,0 +1,44 @@
+[
+  {
+    "id": "prg_ser_001",
+    "usuarioId": "usr_001",
+    "tipo": "serie",
+    "itemId": "ser_001",
+    "capitulosConcluidos": 3
+  },
+  {
+    "id": "prg_ser_002",
+    "usuarioId": "usr_001",
+    "tipo": "serie",
+    "itemId": "ser_002",
+    "capitulosConcluidos": 5
+  },
+  {
+    "id": "prg_ser_003",
+    "usuarioId": "usr_001",
+    "tipo": "serie",
+    "itemId": "ser_004",
+    "capitulosConcluidos": 6
+  },
+  {
+    "id": "prg_ser_004",
+    "usuarioId": "usr_001",
+    "tipo": "serie",
+    "itemId": "ser_005",
+    "capitulosConcluidos": 4
+  },
+  {
+    "id": "prg_dev_001",
+    "usuarioId": "usr_001",
+    "tipo": "devocional",
+    "itemId": "dev_002",
+    "concluido": true
+  },
+  {
+    "id": "prg_prg_001",
+    "usuarioId": "usr_001",
+    "tipo": "pregacao",
+    "itemId": "prg_004",
+    "concluido": true
+  }
+]
