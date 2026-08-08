@@ -22,12 +22,14 @@ Cada fase abaixo é uma unidade de trabalho independente. Para cada tela dentro 
 ## Premissas Técnicas
 
 - **Framework:** React Native com Expo.
-- **Navegação:** React Navigation — Stack Navigator para fluxos lineares (ex: Cadastro, Detalhe → Voltar) e Bottom Tab Navigator para as 5 abas principais (Início, Conectar, Conteúdos, Dízimos, Perfil).
+- **Navegação:** React Navigation — Stack Navigator para fluxos lineares (ex: Cadastro, Detalhe → Voltar) e Bottom Tab Navigator para as 5 abas principais (**Início, Servir, Conteúdos, Dízimos, Perfil**).
 - **Dados:** mockados localmente nesta fase. Nenhuma integração de API/backend real ainda — isso é decisão de fase futura, fora deste plano.
 - **Autenticação:** o fluxo de telas (Login/Cadastro/Verificação/Biometria) deve ser construído visualmente e com navegação funcional, mas sem lógica real de autenticação (usar `setTimeout` ou navegação direta simulando sucesso).
 - **Pagamento Pix:** o QR Code e o código copiável podem ser gerados como placeholders visuais (ex: uma imagem estática ou uma lib de geração de QR a partir de uma string fixa) — a geração real de cobrança Pix depende de gateway, que é decisão futura.
 - **Ícones:** usar uma biblioteca de ícones outline consistente (ex: `lucide-react-native` ou `@expo/vector-icons` com o set Feather/Ionicons), mantendo o estilo de linha fina descrito no Design System.
 - **Fontes:** usar uma fonte sans-serif com pesos regular/bold/extrabold disponíveis (ex: Inter, via `expo-google-fonts`).
+
+> **Atualização importante:** a aba antes chamada "Conectar" foi substituída pela aba **"Servir"**, dedicada aos ministérios da igreja (listagem, detalhe, inscrição e escalação de serviço). Todas as referências a "Conectar" nas fases abaixo já foram atualizadas para "Servir".
 
 ---
 
@@ -50,6 +52,8 @@ src/
 │   ├── series-estudo.json
 │   ├── pregacoes.json
 │   ├── notificacoes.json
+│   ├── ministerios.json        ← novo, para o módulo Servir
+│   ├── escalas.json            ← novo, para o módulo Servir
 │   └── usuario.json
 │
 ├── services/                  ← camada de acesso a dados (a única que sabe se o dado vem de JSON ou de API)
@@ -59,6 +63,7 @@ src/
 │   ├── contribuicoesService.ts
 │   ├── estudosService.ts
 │   ├── notificacoesService.ts
+│   ├── ministeriosService.ts   ← novo
 │   └── usuarioService.ts
 │
 └── screens/                   ← telas, que só chamam funções de services/, nunca mocks/ diretamente
@@ -92,11 +97,11 @@ const eventos = await getEventosService.getEventos();
 
 ### Convenções para os arquivos JSON
 
-- Cada entidade tem um **`id` único** (string), mesmo mockado, simulando o formato que um banco real geraria (ex: `"evt_001"`, `"grp_003"`).
+- Cada entidade tem um **`id` único** (string), mesmo mockado, simulando o formato que um banco real geraria (ex: `"evt_001"`, `"grp_003"`, `"min_002"`).
 - Usar **nomes de campo em português e em `camelCase`**, consistentes com os nomes usados nos requisitos (ex: `tituloEvento`, `dataHora`, `localEvento`, `imagemUrl`), para que a tradução mental entre requisito → JSON → tela seja direta.
 - Datas em formato **ISO 8601** (`"2026-08-18T19:00:00"`), nunca como texto já formatado (a formatação "Sábado • 19h" deve ser feita na tela/componente, não no dado).
 - Valores monetários em **número puro** (`200.00`), nunca como string formatada (`"R$ 200,00"`) — a formatação de moeda é responsabilidade da tela.
-- Campos que hoje não têm dado real (ex: `liderId` de um pequeno grupo) devem existir mesmo assim, apontando para um mock relacionado (ex: um `usuarios.json` com o líder), simulando uma relação de banco de dados real (chave estrangeira).
+- Campos que hoje não têm dado real (ex: `liderId` de um pequeno grupo ou ministério) devem existir mesmo assim, apontando para um mock relacionado (ex: um `usuarios.json` com o líder), simulando uma relação de banco de dados real (chave estrangeira).
 
 ### Exemplo de estrutura de um mock
 
@@ -117,7 +122,37 @@ const eventos = await getEventosService.getEventos();
 ]
 ```
 
-Essa mesma estrutura deve valer para **todas** as entidades do app (grupos, avisos, contribuições, campanhas, devocionais, séries, pregações, notificações) — sempre pensando "se isso viesse de uma API JSON de verdade, como estaria formatado?".
+```json
+// mocks/ministerios.json
+[
+  {
+    "id": "min_001",
+    "nome": "Ministério de Louvor",
+    "categoria": "louvor",
+    "descricao": "Responsável pela adoração nos cultos e eventos especiais.",
+    "imagemUrl": "https://exemplo.com/imagens/louvor.jpg",
+    "liderId": "usr_010",
+    "diasAtuacao": ["domingo", "quinta"],
+    "voluntarioIds": ["usr_004", "usr_007"]
+  }
+]
+```
+
+```json
+// mocks/escalas.json
+[
+  {
+    "id": "esc_001",
+    "ministerioId": "min_001",
+    "usuarioId": "usr_004",
+    "dataHora": "2026-08-16T19:00:00",
+    "funcao": "Vocal",
+    "status": "aguardando_confirmacao"
+  }
+]
+```
+
+Essa mesma estrutura deve valer para **todas** as entidades do app (grupos, avisos, contribuições, campanhas, devocionais, séries, pregações, notificações, ministérios, escalas) — sempre pensando "se isso viesse de uma API JSON de verdade, como estaria formatado?".
 
 ### Por que isso importa
 
@@ -141,7 +176,7 @@ Nenhuma tela, componente ou lógica de navegação precisa ser tocada nesse mome
 - [ ] **Componente `Pill` / `Chip`:** para filtros e tags, com estado ativo/inativo.
 - [ ] **Componente `SegmentedControl`:** pill dividida em duas opções (usado em "Próximos/Já realizados", etc.).
 - [ ] **Componente `TabBar` interna (underline):** para sub-abas dentro de uma tela (ex: Estudos Bíblicos).
-- [ ] **Componente `BottomTabBar`:** as 5 abas principais, com ícone + label e estado ativo.
+- [ ] **Componente `BottomTabBar`:** as 5 abas principais (Início, Servir, Conteúdos, Dízimos, Perfil), com ícone + label e estado ativo.
 - [ ] **Componente `Input`:** campo de formulário com label, ícone circular à esquerda, e variação de senha (com ícone de olho).
 - [ ] **Componente `ProgressBar`:** barra de progresso linear (usada em séries de estudo, campanhas, Pix).
 - [ ] **Componente `StepIndicator`:** indicador de progresso em etapas (usado no Cadastro).
@@ -196,13 +231,35 @@ Nenhuma tela, componente ou lógica de navegação precisa ser tocada nesse mome
 2. **Detalhe do Grupo — visitante** (RF-031, RF-033)
 3. **Detalhe do Grupo — membro** (RF-031 variante, RF-032)
 
-**Por que agora:** reaproveita o padrão de lista + detalhe da Fase 3, mas introduz a lógica de **dois estados diferentes** para a mesma tela de detalhe (visitante vs. membro) — importante estabelecer esse padrão de "tela com variações condicionais" antes de chegar em Dízimos, que tem ainda mais variações.
+**Por que agora:** reaproveita o padrão de lista + detalhe da Fase 3, mas introduz a lógica de **dois estados diferentes** para a mesma tela de detalhe (visitante vs. membro) — importante estabelecer esse padrão de "tela com variações condicionais" antes de chegar em Servir e Dízimos, que têm ainda mais variações.
+
+**Acesso:** essas telas são acessadas exclusivamente pelo atalho "Pequenos Grupos" na Home (RF-004) — não existe mais uma aba dedicada para isso, já que a aba "Conectar" foi substituída por "Servir" (Fase 5).
 
 **Definição de Pronto:** a mesma rota de Detalhe do Grupo renderiza a versão correta conforme uma prop/mock `isMember: boolean`. Perfil ainda não precisa estar pronto, mas deixe anotado onde a seção "Meus Grupos" vai puxar esses dados futuramente.
 
 ---
 
-## Fase 5 — Dízimos e Ofertas (fluxo completo)
+## Fase 5 — Servir (Ministérios)
+
+> Fase nova: aba antes chamada "Conectar", agora dedicada aos ministérios da igreja e ao controle de escalação de quem já serve.
+
+1. **Listagem de Ministérios** (RF-100, RF-101, RF-102)
+2. **Detalhe do Ministério** (RF-103, RF-104, RF-105) — precisa suportar **dois estados**, igual à Fase 4: pessoa ainda não é voluntária (botão "Quero Servir") vs. pessoa já é voluntária (seção "Minha Escalação neste Ministério")
+3. **Minha Escalação** (RF-106, RF-107, RF-108) — agrega escalas de todos os ministérios em que a pessoa serve
+
+**Por que agora:** reaproveita diretamente o padrão de "tela com dois estados condicionais" já validado na Fase 4 (Pequenos Grupos) — o Detalhe do Ministério segue a mesma lógica do Detalhe do Grupo (visitante vs. membro), só que aqui o segundo estado ("já é voluntário") desdobra numa tela adicional (Escalação) em vez de só mudar o botão.
+
+**Recomendação técnica:** o botão da Bottom Tab Bar que antes se chamava "Conectar" deve ser renomeado para "Servir" nesta fase, junto com o ícone correspondente (sugestão: ícone de "mãos" ou "coração servindo", mantendo o estilo outline do Design System).
+
+**Definição de Pronto:**
+- A Bottom Tab Bar exibe "Servir" no lugar de "Conectar".
+- Listagem de Ministérios renderiza com mock de pelo menos 4 ministérios, indicando quais a pessoa já participa.
+- Detalhe do Ministério alterna corretamente entre os dois estados (visitante/voluntário) conforme o mock.
+- Minha Escalação lista escalas mockadas de pelo menos 2 ministérios diferentes, com ação de confirmar/avisar indisponibilidade funcionando (mesmo que só atualizando estado local).
+
+---
+
+## Fase 6 — Dízimos e Ofertas (fluxo completo)
 
 > Fase mais complexa do app — várias telas encadeadas com estado compartilhado entre elas (tipo de contribuição, campanha escolhida, valor).
 
@@ -222,17 +279,17 @@ E o Histórico lista itens mockados de ambos os tipos.
 
 ---
 
-## Fase 6 — Perfil
+## Fase 7 — Perfil
 
 1. **Perfil** (RF-090 a RF-094)
 
-**Por que agora, e não antes:** o Perfil referencia diretamente conteúdo de fases anteriores — "Meus Grupos" (Fase 4), "Meus Eventos Confirmados" (Fase 3) e "Comprovantes de Dízimo" (Fase 5). Construir o Perfil antes dessas fases geraria links quebrados ou dados inventados que precisariam ser refeitos depois.
+**Por que agora, e não antes:** o Perfil referencia diretamente conteúdo de fases anteriores — "Meus Grupos" (Fase 4), "Meus Eventos Confirmados" (Fase 3) e "Comprovantes de Dízimo" (Fase 6). Construir o Perfil antes dessas fases geraria links quebrados ou dados inventados que precisariam ser refeitos depois.
 
 **Definição de Pronto:** todos os atalhos do Perfil navegam corretamente para as telas já construídas nas fases anteriores. A seção "Meus Grupos" exibe lista horizontal (não card único), suportando mais de um grupo.
 
 ---
 
-## Fase 7 — Estudos Bíblicos (Conteúdos)
+## Fase 8 — Estudos Bíblicos (Conteúdos)
 
 > Módulo com 4 abas internas — construir nesta ordem interna:
 
@@ -245,13 +302,13 @@ E o Histórico lista itens mockados de ambos os tipos.
 7. **Detalhe da Pregação — versão com vídeo** (RF-052 detalhe com vídeo) — reaproveitar o componente da versão texto, adicionando o player condicionalmente no topo
 8. **Aba Favoritos** (RF-054)
 
-**Por que agora:** é o módulo com mais telas e mais nuance de conteúdo (texto longo, citações destacadas, progresso de série) — deixar para depois dos módulos "transacionais" (Dízimos, Grupos) evita retrabalho caso o padrão de tipografia para leitura longa precise de ajustes.
+**Por que agora:** é o módulo com mais telas e mais nuance de conteúdo (texto longo, citações destacadas, progresso de série) — deixar para depois dos módulos "transacionais" (Dízimos, Grupos, Servir) evita retrabalho caso o padrão de tipografia para leitura longa precise de ajustes.
 
 **Definição de Pronto:** as 4 abas internas navegam corretamente dentro da mesma tela (não são 4 rotas separadas, e sim uma tela com TabView), e os 3 tipos de "card favoritável" (devocional, série, pregação) aparecem corretamente na aba Favoritos.
 
 ---
 
-## Fase 8 — Avisos
+## Fase 9 — Avisos
 
 1. **Listagem de Avisos** (RF-070)
 2. **Detalhe do Aviso** (RF-071)
@@ -262,23 +319,24 @@ E o Histórico lista itens mockados de ambos os tipos.
 
 ---
 
-## Fase 9 — Notificações
+## Fase 10 — Notificações
 
 1. **Central de Notificações** (RF-072)
 2. **Preferências de Notificação** (RF-073)
 
-**Por que por último entre os módulos de P1/P2:** depende conceitualmente de eventos que já existem em outras partes do app (confirmação de dízimo, lembrete de evento, novo aviso) para que os dados mockados façam sentido — ou seja, é mais fácil escrever notificações de exemplo depois que os outros módulos já existem.
+**Por que por último entre os módulos de P1/P2:** depende conceitualmente de eventos que já existem em outras partes do app (confirmação de dízimo, lembrete de evento, novo aviso, nova escala de serviço) para que os dados mockados façam sentido — ou seja, é mais fácil escrever notificações de exemplo depois que os outros módulos já existem.
 
 **Definição de Pronto:** o sino no header da Home (Fase 2) agora aponta para essa tela real.
 
 ---
 
-## Fase 10 — Ajustes finais e integração cruzada
+## Fase 11 — Ajustes finais e integração cruzada
 
 - [ ] Revisar todos os placeholders de navegação criados nas fases anteriores (ex: atalhos da Home, links do Perfil) e confirmar que todos apontam para telas reais.
+- [ ] Confirmar que a Bottom Tab Bar em todas as telas usa "Servir" (não "Conectar") como label da segunda aba.
 - [ ] Aplicar a logo real da igreja (quando disponível) no `BrandBadge`, substituindo o ícone placeholder de cruz em todas as telas de uma vez (por estar centralizado em um único componente).
 - [ ] Revisar consistência de espaçamento e cores usando os tokens da Fase 0 (nenhum valor hardcoded deve ter escapado).
-- [ ] Testar o fluxo completo de ponta a ponta: Login → Home → cada módulo → Perfil → Logout.
+- [ ] Testar o fluxo completo de ponta a ponta: Login → Home → cada módulo (incluindo Servir) → Perfil → Logout.
 
 ---
 
@@ -290,7 +348,6 @@ As telas abaixo **não têm requisitos totalmente especificados ainda** e não d
 - Onboarding de apresentação (RF-013)
 - Pedido de Oração (RF-080)
 - Fale com a Liderança (RF-081)
-- Voluntariado / Ministérios (RF-082)
 - Player de transmissão Ao Vivo (RF-060/061) — o atalho na Home deve existir visualmente, mas desabilitado, sem navegar para lugar nenhum ainda
 - Chat/reações ao vivo (RF-062)
 - Histórico da Palavra do Dia (RF-053)

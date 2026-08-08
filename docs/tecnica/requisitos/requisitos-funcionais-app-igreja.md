@@ -1,9 +1,9 @@
 # Documento de Requisitos Funcionais — App Minha Nazareno
 
 **Nome do app:** Minha Nazareno
-**Versão:** 2.1
+**Versão:** 2.2
 **Base de referência:** Protótipo da tela "Início" (Home) + telas geradas ao longo do projeto
-**Status:** Atualizado com todas as telas e decisões tomadas até o momento; organizado por tela para facilitar consulta
+**Status:** Atualizado com todas as telas e decisões tomadas até o momento, incluindo a substituição da aba "Conectar" por "Servir" (Ministérios); organizado por tela para facilitar consulta
 
 ---
 
@@ -17,14 +17,14 @@
 - Aumentar o engajamento dos membros com a rotina da igreja (cultos, eventos, estudos).
 - Facilitar a contribuição financeira de forma digital e segura (com foco em Pix).
 - Fortalecer a comunicação de avisos e campanhas.
-- Conectar membros a pequenos grupos/células (podendo participar de mais de um).
+- Conectar membros a pequenos grupos/células (podendo participar de mais de um) e a ministérios de serviço, com controle de escalação.
 - Oferecer acesso a conteúdo bíblico (devocionais, séries de estudo e pregações) e a transmissões ao vivo quando ativas.
 
 ### 1.2 Personas
 | Persona | Descrição | Necessidades principais |
 |---|---|---|
 | Membro ativo | Frequenta cultos e grupos regularmente | Agenda, avisos, dízimos, grupo(s) |
-| Novo convertido / visitante | Está conhecendo a igreja | Estudos bíblicos, eventos, "Conectar" |
+| Novo convertido / visitante | Está conhecendo a igreja | Estudos bíblicos, eventos, ministérios para "Servir" |
 | Líder de pequeno grupo | Coordena uma célula | Gestão do grupo, lista de membros |
 | Administrador/Secretaria | Gerencia conteúdo do app | Painel de avisos, eventos, campanhas |
 
@@ -33,7 +33,9 @@
 ## 2. Arquitetura de Informação
 
 ### 2.1 Navegação principal (Bottom Tab Bar)
-5 abas fixas: **Início · Conectar · Conteúdos · Dízimos · Perfil**
+5 abas fixas: **Início · Servir · Conteúdos · Dízimos · Perfil**
+
+> **Atualização (v2.2):** a aba antes chamada "Conectar" foi substituída pela aba **"Servir"**, dedicada aos ministérios da igreja — onde a pessoa vê os ministérios existentes, se inscreve para servir, e (uma vez inscrita) acessa sua escalação de serviço. Ver seção 4.11.
 
 ### 2.2 Mapa de telas — status atual
 
@@ -60,11 +62,15 @@ Início (Home) ✅
 ├── Estudos Bíblicos ✅ (ver abas abaixo)
 └── Ao Vivo — sem tela dedicada; atalho condicional (RF-060/061)
 
-Conectar (aba)
-├── Pequenos Grupos ✅ (reaproveita as telas acima)
+Servir (aba) — antes chamada "Conectar"
+├── Listagem de Ministérios ✅ (novo)
+│   └── Detalhe do Ministério ✅ (novo) — inscrição ("Quero Servir") ou, se já voluntário, acesso à Escalação
+├── Minha Escalação ✅ (novo) — agenda de serviço da pessoa em todos os ministérios que participa
+└── Pequenos Grupos — passa a ser acessado apenas pelo atalho da Home (RF-004), já que a aba dedicada a isso deixou de existir
+
+Backlog (sem aba-lar definido, já que a aba "Conectar" não existe mais nesta forma):
 ├── Pedido de Oração — backlog (RF-080)
-├── Fale com a Liderança — backlog (RF-081)
-└── Voluntariado / Ministérios — backlog (RF-082)
+└── Fale com a Liderança — backlog (RF-081)
 
 Conteúdos / Estudos Bíblicos (aba)
 ├── Aba Devocionais (listagem) ✅
@@ -344,14 +350,37 @@ Sem tela dedicada gerada — comportamento é condicional dentro da Home:
 - RF-061 — Quando não há transmissão, o atalho permanece com aparência neutra/desabilitada na própria Home — não é necessária uma tela própria de "nenhuma transmissão".
 - RF-062 — Chat/reações durante a transmissão — **backlog futuro (P3)**.
 
-### 4.11 Conectar (aba)
+### 4.11 Servir — Ministérios (aba, antes chamada "Conectar")
 
-Reaproveita integralmente as telas do módulo **Pequenos Grupos** (seção 4.4) como função principal da aba neste momento do projeto.
+> A aba antes chamada "Conectar" foi substituída por **"Servir"**: em vez de um hub genérico de conexão, essa aba agora tem um propósito específico — mostrar os ministérios da igreja e permitir que a pessoa se inscreva para servir, além de dar controle de escalação para quem já é voluntário.
 
-Backlog futuro (P2/P3), sem telas geradas ainda:
+#### Tela: Listagem de Ministérios
+**Acesso:** aba Servir · **Navega para:** Detalhe do Ministério
+- RF-100 — Exibir todos os ministérios da igreja (ex: Louvor, Mídia, Recepção, Infantil, Intercessão), com nome, descrição breve, imagem e líder responsável.
+- RF-101 — Indicar visualmente, em cada item da lista, se a pessoa já é voluntária naquele ministério (badge "Você serve aqui") ou não.
+- RF-102 — Filtro/busca por nome ou categoria de ministério.
+
+#### Tela: Detalhe do Ministério
+**Acesso:** toque em um ministério na Listagem · **Navega para:** Minha Escalação (se já for voluntário) ou confirmação de inscrição (ação inline, se ainda não for)
+- RF-103 — Exibir descrição completa do ministério, líder responsável (com contato), fotos/atividades típicas, e dias/horários em que o ministério normalmente atua.
+- RF-104 — **Se a pessoa NÃO for voluntária** desse ministério: exibir botão "Quero Servir", que envia uma solicitação de inscrição ao líder (com aprovação), semelhante ao fluxo de solicitação de Pequenos Grupos (RF-033).
+- RF-105 — **Se a pessoa JÁ for voluntária** desse ministério: substituir o botão "Quero Servir" por uma seção "Minha Escalação neste Ministério", mostrando as próximas datas em que a pessoa está escalada para servir, com acesso à tela completa de Escalação (ver abaixo).
+
+#### Tela: Minha Escalação
+**Acesso:** a partir do Detalhe do Ministério (quando já é voluntário) ou de um atalho central "Minha Escalação" agregando todos os ministérios · **Navega para:** —
+- RF-106 — Listar as datas/horários em que a pessoa está escalada para servir, agrupadas por ministério (caso sirva em mais de um) e por período (Próximas / Anteriores), similar ao padrão de "Meus Eventos Confirmados" (RF-024).
+- RF-107 — Para cada escala futura, permitir **confirmar disponibilidade** ou **avisar indisponibilidade** (com opção de justificativa), notificando o líder do ministério.
+- RF-108 — Exibir a função/posição da pessoa naquela escala, quando aplicável (ex: "Vocal", "Câmera 2", "Recepção - Entrada Principal").
+
+#### Requisito transversal do módulo
+- Uma pessoa pode ser voluntária em **mais de um ministério** simultaneamente (mesmo princípio já aplicado aos Pequenos Grupos, RF-032) — a tela de Minha Escalação deve agregar todas as escalas, independentemente de quantos ministérios a pessoa participe.
+- **Pequenos Grupos** (seção 4.4) deixam de ter uma aba própria dedicada e passam a ser acessados exclusivamente pelo atalho já existente na Home (RF-004). Nenhuma alteração é necessária nas telas de Pequenos Grupos já construídas — apenas na rota de acesso.
+
+Backlog futuro (P2/P3), sem telas geradas ainda e sem aba-lar definido no momento (já que a aba "Conectar" que os hospedaria deixou de existir nesse formato):
 - RF-080 — Pedido de oração (formulário, com opção de anonimato).
 - RF-081 — Fale com a liderança (formulário ou WhatsApp).
-- RF-082 — Voluntariado / Ministérios (listagem de ministérios).
+
+> **Nota:** o antigo RF-082 ("Voluntariado / Ministérios") foi **promovido** de item de backlog para funcionalidade principal desta aba, detalhado agora em RF-100 a RF-108.
 
 ---
 
@@ -375,7 +404,7 @@ Backlog futuro (P2/P3), sem telas geradas ainda:
 |---|---|---|
 | **P0 (essencial)** | Login, Cadastro (3 etapas), Boas-vindas, Home, Agenda, Detalhe de Evento, Meus Eventos Confirmados, Dízimos (fluxo completo: seleção → campanha → valor → Pix → comprovante → histórico), Perfil, Pequenos Grupos (listagem + 2 estados de detalhe) | ✅ 100% completo |
 | **P1 (alta)** | Estudos Bíblicos (4 abas + 3 tipos de detalhe), Avisos (listagem + detalhe) | ✅ 100% completo |
-| **P2 (média)** | Central de Notificações, Preferências de Notificação | ✅ Completo · Ao Vivo (RF-060/061 resolvidos sem tela dedicada) ✅ · Conectar (RF-080/081/082) ⏳ backlog |
+| **P2 (média)** | Central de Notificações, Preferências de Notificação | ✅ Completo · Ao Vivo (RF-060/061 resolvidos sem tela dedicada) ✅ · **Servir/Ministérios (RF-100 a RF-108) ⏳ especificado, telas ainda não prototipadas** · Pedido de Oração / Fale com Liderança (RF-080/081) ⏳ backlog sem aba-lar |
 | **P3 (futuro)** | Pedido de oração, Fale com a liderança, Voluntariado/Ministérios, Chat ao vivo (RF-062), Histórico da Palavra do Dia (RF-053), Onboarding de apresentação (RF-013), Splash Screen (RF-014) | ⏳ Não iniciado |
 
 ---
