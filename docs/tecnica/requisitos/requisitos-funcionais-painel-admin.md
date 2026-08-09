@@ -130,7 +130,9 @@ O Painel Administrativo é o **back-office** do ecossistema Minha Nazareno: nada
 
 ## 4. Arquitetura de Informação
 
-### 4.1 Mapa de navegação (menu lateral)
+### 4.1 Mapa de navegação (dock inferior)
+
+A navegação principal do painel **não é uma sidebar lateral** — é um **dock inferior flutuante e centralizado** ("ilha"), fixo na parte inferior da viewport, contendo um item por módulo de topo (ícone + nome curto da tela). O item correspondente à rota ativa é destacado visualmente. Módulos com subtelas (indicados abaixo por `├──`/`└──`) abrem um flyout/popover ancorado no próprio item do dock ao clicar ou passar o mouse — não existe árvore expandida permanente como em menu lateral.
 
 ```
 📊 Visão Geral (Dashboard)
@@ -363,8 +365,8 @@ Entidades novas, exclusivas do painel administrativo: `admins` (usuários do pai
 |---|---|---|---|
 | RNF-AD-001 | Isolamento de autenticação | O painel deve ter fluxo de login e gestão de sessão totalmente independentes do app mobile — nenhum token/sessão é compartilhado entre os dois sistemas. | P0 |
 | RNF-AD-002 | Controle de acesso | Toda rota e toda ação de escrita deve validar o papel do usuário logado antes de ser executada (aplicado tanto na UI quanto — no futuro — na API). | P0 |
-| RNF-AD-003 | Responsividade | Interface otimizada para desktop (uso principal); funcional em tablet (≥ 768px); não é requisito suportar smartphones nesta fase. | P1 |
-| RNF-AD-004 | Acessibilidade | Contraste adequado (reaproveitando os tokens já validados no Design System), navegação por teclado em tabelas/formulários, labels associadas a todos os campos. | P1 |
+| RNF-AD-003 | Responsividade | Interface otimizada para desktop (uso principal); funcional em tablet (≥ 768px); não é requisito suportar smartphones nesta fase. O dock de navegação inferior deve permanecer centralizado em qualquer largura, reduzindo para ícone-apenas (sem rótulo) quando não houver espaço para todos os itens com nome visível. | P1 |
+| RNF-AD-004 | Acessibilidade | Contraste adequado (reaproveitando os tokens já validados no Design System), navegação por teclado em tabelas/formulários e no dock (incluindo abertura do flyout de subtelas via teclado), labels associadas a todos os campos. | P1 |
 | RNF-AD-005 | Desempenho | Listagens com paginação no backend (ou client-side com virtualização) para suportar crescimento da base de membros sem degradação perceptível. | P2 |
 | RNF-AD-006 | LGPD e retenção de dados | Exclusão de dados pessoais deve respeitar prazos legais de retenção de dados fiscais/financeiros; toda tela com dado pessoal/financeiro deve indicar visualmente a sensibilidade e respeitar o RBAC da seção 3.1. | P0 |
 | RNF-AD-007 | Auditabilidade | Toda ação de escrita relevante deve ser rastreável (ver RF-AD-1100), com log append-only. | P1 |

@@ -54,7 +54,7 @@ admin/                              # novo projeto, irmão de app/ na raiz do mo
 ├── src/
 │   ├── pages/                      # uma pasta por tela: Page.tsx + (subcomponentes locais)
 │   ├── components/                 # componentes reutilizáveis (DataTable, KpiCard, FormDialog, ...)
-│   ├── layouts/                    # AppLayout (Sidebar + Topbar + <Outlet/>), AuthLayout
+│   ├── layouts/                    # AppLayout (Topbar + NavDock inferior + <Outlet/>), AuthLayout
 │   ├── routes/                     # definição de rotas + ProtectedRoute (RBAC)
 │   ├── services/                   # camada de acesso a dados — única que sabe a origem do dado
 │   ├── mocks/                      # JSON por entidade — reaproveita formato de app/src/mocks/
@@ -188,8 +188,9 @@ Criar seguindo a mesma convenção (id único, camelCase PT-BR, datas ISO 8601):
 - [ ] Instalar e configurar shadcn/ui (tema base).
 - [ ] Portar os tokens de cor e espaçamento de `app/src/constants/colors.ts` e `spacing.ts` para `admin/src/constants/` **sem alterar valores** — mapear cada token Tailwind (`bg-primary`, `accent-olive`, `accent-dark`, `accent-gold`, `accent-notification`, `icon-bg`) via `tailwind.config.ts`.
 - [ ] Configurar React Router v6 com rotas base (`/login`, `/` protegida).
-- [ ] Criar `AppLayout`: Sidebar fixa (fundo `accent-dark`, item ativo em `accent-olive`/`accent-gold`) + Topbar (busca global, avatar, sino) + `<Outlet/>`.
-- [ ] Criar `AuthLayout` para a tela de login (sem sidebar).
+- [ ] Criar `AppLayout`: Topbar (busca global, avatar, sino) + `<Outlet/>` + `NavDock`.
+- [ ] Criar `NavDock` (dock de navegação inferior, flutuante e centralizado — estilo "ilha"): fundo `accent-dark`, um item por módulo de topo (ícone + nome curto), item ativo em `accent-olive`/`accent-gold`; módulos com subtelas abrem um flyout/popover ancorado no item ao clicar/passar o mouse; reduz para ícone-apenas quando não houver largura para todos os rótulos; navegável por teclado (`RNF-AD-004`).
+- [ ] Criar `AuthLayout` para a tela de login (sem `NavDock`).
 - [ ] Componente `PageHeader` (título de página + ação principal opcional).
 - [ ] Componente `DataTable` (TanStack Table): busca, paginação, ordenação por coluna, slot de ações por linha (menu ⋮).
 - [ ] Componente `KpiCard` (estilo navy/dourado, reaproveitando o "card de resumo navy" do app mobile).

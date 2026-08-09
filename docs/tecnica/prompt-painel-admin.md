@@ -53,8 +53,8 @@ bg-primary        #FBF8F4   fundo geral (off-white/creme quente)
 surface-card       #FFFFFF   fundo de cards/painéis
 text-primary       #111111   títulos e texto principal
 text-secondary     #626773   subtítulos, descrições
-accent-olive       #444512   cor de ação principal (botões primários, itens ativos, sidebar ativo)
-accent-dark        #061120   navy — usado em cards de destaque/resumo e possivelmente no sidebar
+accent-olive       #444512   cor de ação principal (botões primários, itens ativos, item ativo do dock)
+accent-dark        #061120   navy — usado em cards de destaque/resumo e no dock de navegação
 accent-gold        #E3BD76   destaque sobre fundo navy
 accent-notification #9B2C2C  badge de urgência/erro
 icon-bg            #F8EDDE   fundo de ícones circulares
@@ -67,13 +67,14 @@ Categorias de evento (badges): culto `#EDEDDF`/`#2D3202`, jovens `#F9E9D7`/`#B84
 Tipografia: sans-serif (Inter), pesos regular/600/700/800 — hierarquia título de página > título de seção > título de card > corpo.
 
 **Adaptação para admin (o que muda em relação ao app mobile):**
-- Sidebar de navegação fixa à esquerda, fundo `accent-dark` (navy), item ativo com indicador `accent-gold` ou `accent-olive`, ícones outline brancos.
-- Topbar com busca global, seletor de igreja/unidade (se multi-campus no futuro), avatar do admin logado, sino de notificações internas.
+- Navegação principal em um **dock inferior flutuante e centralizado** ("ilha") — não em sidebar lateral: uma barra arredondada, fixa na parte inferior da viewport, centrada horizontalmente, sobreposta ao conteúdo (com sombra/leve blur no fundo), fundo `accent-dark` (navy), contendo um item por módulo de topo do menu (seção 5) com **ícone outline + nome curto da tela** empilhados verticalmente. Item ativo com indicador/realce em `accent-gold` ou `accent-olive`. Módulos com subtelas abrem um **flyout/popover acima do próprio item do dock** ao clicar/passar o mouse, listando as subtelas — não existe árvore expandida como em sidebar.
+- Topbar (mais enxuta, já que a navegação principal não está mais nela) com busca global, seletor de igreja/unidade (se multi-campus no futuro), avatar do admin logado, sino de notificações internas.
 - Tabelas densas com paginação, filtros por coluna, ações em menu de contexto (⋮) — algo que não existe no mobile mas é o padrão de um admin dashboard.
 - Cards de KPI no estilo navy/dourado (`accent-dark` + `accent-gold`) para a visão analítica, reaproveitando o "card de resumo navy" já usado no app (Dízimos, Perfil).
 - Estados vazios, de carregamento (skeleton) e de erro em toda listagem e formulário.
+- Conteúdo de página com `padding-bottom` suficiente para nunca ficar coberto pelo dock flutuante.
 
-### 5. Arquitetura de informação do painel (menu lateral)
+### 5. Arquitetura de informação do painel (navegação inferior — dock)
 
 ```
 📊 Visão Geral (Dashboard analítico)
@@ -164,7 +165,7 @@ Tipografia: sans-serif (Inter), pesos regular/600/700/800 — hierarquia título
 
 ### 7. Requisitos não funcionais
 
-- **Responsivo:** otimizado para desktop (uso principal), com sidebar colapsável em telas menores; funcional em tablet.
+- **Responsivo:** otimizado para desktop (uso principal); em telas menores o dock inferior mantém-se centralizado, reduzindo para ícone-apenas (sem o nome da tela) quando não houver largura para todos os itens com rótulo; funcional em tablet.
 - **Acessibilidade:** contraste adequado (reaproveitar tokens já validados), navegação por teclado em tabelas e formulários, labels em todos os inputs.
 - **Autenticação separada da do app mobile** — login próprio do painel, com controle de sessão e RBAC por papel (ver 6.2). Nunca reaproveitar a mesma sessão/token do app do membro.
 - **LGPD:** qualquer tela que exponha dados pessoais/financeiros deve indicar isso visualmente e respeitar o RBAC — ex: Tesouraria vê valores, Líder de Grupo não.
@@ -174,8 +175,8 @@ Tipografia: sans-serif (Inter), pesos regular/600/700/800 — hierarquia título
 
 - Estrutura de pastas: `src/{pages,components,layouts,services,mocks,hooks,constants,types}`.
 - Um `theme`/tokens central em `src/constants/colors.ts` idêntico ao do app mobile (copie os valores da seção 4) — nenhuma cor hardcoded fora dele.
-- Layout base com Sidebar + Topbar + `<Outlet />` de rotas.
-- Componentes reutilizáveis mínimos: `DataTable` (com busca/filtro/paginação), `KpiCard`, `StatusBadge`, `FormDialog` (criar/editar em modal), `ConfirmDialog` (ações destrutivas), `EmptyState`, `PageHeader`.
+- Layout base com Topbar + `NavDock` (dock de navegação inferior, flutuante e centralizado) + `<Outlet />` de rotas.
+- Componentes reutilizáveis mínimos: `DataTable` (com busca/filtro/paginação), `KpiCard`, `StatusBadge`, `FormDialog` (criar/editar em modal), `ConfirmDialog` (ações destrutivas), `EmptyState`, `PageHeader`, `NavDock` (ilha inferior com ícone + nome por módulo, item ativo destacado, flyout para subtelas).
 - Todas as páginas do menu (seção 5) navegáveis, com dados mockados plausíveis (reaproveite os mocks reais do app quando possível, ex: os 5 ministérios de `ministerios.json`, as 3 campanhas de `campanhas.json`).
 - Estados de loading (skeleton) e vazio em toda listagem.
 
