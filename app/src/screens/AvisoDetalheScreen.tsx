@@ -83,23 +83,27 @@ export default function AvisoDetalheScreen({
         }
       >
         <ImagemComFallback uri={aviso.imagemUrl} style={styles.capa} iconSize={48}>
-          <SafeAreaView style={styles.capaHeader}>
-            <TouchableOpacity
-              style={styles.capaBotao}
-              onPress={() => navigation.goBack()}
-              accessibilityRole="button"
-              accessibilityLabel="Voltar"
-            >
-              <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.capaBotao}
-              onPress={compartilhar}
-              accessibilityRole="button"
-              accessibilityLabel="Compartilhar aviso"
-            >
-              <Ionicons name="share-outline" size={20} color={colors.textPrimary} />
-            </TouchableOpacity>
+          {/* O padding fica no View interno: o SafeAreaView nativo do RN pode
+              ignorar paddingHorizontal aplicado diretamente nele no iOS. */}
+          <SafeAreaView>
+            <View style={styles.capaHeader}>
+              <TouchableOpacity
+                style={styles.capaBotao}
+                onPress={() => navigation.goBack()}
+                accessibilityRole="button"
+                accessibilityLabel="Voltar"
+              >
+                <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.capaBotao}
+                onPress={compartilhar}
+                accessibilityRole="button"
+                accessibilityLabel="Compartilhar aviso"
+              >
+                <Ionicons name="share-outline" size={20} color={colors.textPrimary} />
+              </TouchableOpacity>
+            </View>
           </SafeAreaView>
 
           {aviso.urgente && (
@@ -176,8 +180,10 @@ export default function AvisoDetalheScreen({
       </ScrollView>
 
       {aviso.cta && (
-        <SafeAreaView style={styles.footer}>
-          <Button label={aviso.cta.label} onPress={acionarCta} />
+        <SafeAreaView style={styles.footerSafe}>
+          <View style={styles.footer}>
+            <Button label={aviso.cta.label} onPress={acionarCta} />
+          </View>
         </SafeAreaView>
       )}
     </View>
@@ -332,11 +338,13 @@ const styles = StyleSheet.create({
     fontSize: fontSize.md,
     color: colors.textPrimary,
   },
-  footer: {
-    paddingHorizontal: spacing.xl,
-    paddingTop: spacing.lg,
+  footerSafe: {
     borderTopWidth: 1,
     borderTopColor: colors.divider,
     backgroundColor: colors.bgPrimary,
+  },
+  footer: {
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.lg,
   },
 });

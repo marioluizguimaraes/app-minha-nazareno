@@ -86,25 +86,29 @@ export default function SerieDetalheScreen({
       >
         <ImagemComFallback uri={serie.imagemUrl} style={styles.capa} iconSize={48}>
           <View style={styles.capaVeu} />
-          <SafeAreaView style={styles.capaHeader}>
-            <TouchableOpacity
-              style={styles.capaBotao}
-              onPress={() => navigation.goBack()}
-              accessibilityRole="button"
-              accessibilityLabel="Voltar"
-            >
-              <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
-            </TouchableOpacity>
-            <View style={styles.capaAcoes}>
-              <BotaoFavorito favorito={serie.favorito} onPress={favoritar} variant="circulo" />
+          {/* O padding fica no View interno: o SafeAreaView nativo do RN pode
+              ignorar paddingHorizontal aplicado diretamente nele no iOS. */}
+          <SafeAreaView>
+            <View style={styles.capaHeader}>
               <TouchableOpacity
                 style={styles.capaBotao}
-                onPress={compartilhar}
+                onPress={() => navigation.goBack()}
                 accessibilityRole="button"
-                accessibilityLabel="Compartilhar série"
+                accessibilityLabel="Voltar"
               >
-                <Ionicons name="share-outline" size={20} color={colors.textPrimary} />
+                <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
               </TouchableOpacity>
+              <View style={styles.capaAcoes}>
+                <BotaoFavorito favorito={serie.favorito} onPress={favoritar} variant="circulo" />
+                <TouchableOpacity
+                  style={styles.capaBotao}
+                  onPress={compartilhar}
+                  accessibilityRole="button"
+                  accessibilityLabel="Compartilhar série"
+                >
+                  <Ionicons name="share-outline" size={20} color={colors.textPrimary} />
+                </TouchableOpacity>
+              </View>
             </View>
           </SafeAreaView>
 

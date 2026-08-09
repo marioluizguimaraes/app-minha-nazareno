@@ -101,15 +101,19 @@ export default function PregacaoDetalheScreen({
         {temVideo ? (
           <>
             <ImagemComFallback uri={pregacao.thumbnailUrl} style={styles.player} iconSize={44}>
-              <SafeAreaView style={styles.playerHeader}>
-                <TouchableOpacity
-                  style={styles.playerBotao}
-                  onPress={() => navigation.goBack()}
-                  accessibilityRole="button"
-                  accessibilityLabel="Voltar"
-                >
-                  <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
-                </TouchableOpacity>
+              {/* O padding fica no View interno: o SafeAreaView nativo do RN
+                  pode ignorar paddingHorizontal aplicado diretamente nele no iOS. */}
+              <SafeAreaView>
+                <View style={styles.playerHeader}>
+                  <TouchableOpacity
+                    style={styles.playerBotao}
+                    onPress={() => navigation.goBack()}
+                    accessibilityRole="button"
+                    accessibilityLabel="Voltar"
+                  >
+                    <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
+                  </TouchableOpacity>
+                </View>
               </SafeAreaView>
 
               <View style={styles.playPrincipal}>
@@ -221,14 +225,16 @@ export default function PregacaoDetalheScreen({
         </View>
       </ScrollView>
 
-      <SafeAreaView style={styles.footer}>
-        <Button
-          label={pregacao.lida ? 'Lida' : 'Marcar como Lida'}
-          variant={pregacao.lida ? 'secondary' : 'primary'}
-          icon="checkmark-circle-outline"
-          iconPosition="esquerda"
-          onPress={marcarLida}
-        />
+      <SafeAreaView style={styles.footerSafe}>
+        <View style={styles.footer}>
+          <Button
+            label={pregacao.lida ? 'Lida' : 'Marcar como Lida'}
+            variant={pregacao.lida ? 'secondary' : 'primary'}
+            icon="checkmark-circle-outline"
+            iconPosition="esquerda"
+            onPress={marcarLida}
+          />
+        </View>
       </SafeAreaView>
     </View>
   );
@@ -419,11 +425,13 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
     lineHeight: 26,
   },
-  footer: {
-    paddingHorizontal: spacing.xl,
-    paddingTop: spacing.lg,
+  footerSafe: {
     borderTopWidth: 1,
     borderTopColor: colors.divider,
     backgroundColor: colors.bgPrimary,
+  },
+  footer: {
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.lg,
   },
 });

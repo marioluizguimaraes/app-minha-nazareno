@@ -92,23 +92,27 @@ export default function EventoDetalheScreen({
       >
         {/* Capa com header transparente sobre a imagem (seção 3.4) */}
         <ImagemComFallback uri={evento.imagemUrl} style={styles.capa} iconSize={48}>
-          <SafeAreaView style={styles.capaHeader}>
-            <TouchableOpacity
-              style={styles.capaBotao}
-              onPress={() => navigation.goBack()}
-              accessibilityRole="button"
-              accessibilityLabel="Voltar"
-            >
-              <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.capaBotao}
-              onPress={compartilhar}
-              accessibilityRole="button"
-              accessibilityLabel="Compartilhar evento"
-            >
-              <Ionicons name="share-outline" size={20} color={colors.textPrimary} />
-            </TouchableOpacity>
+          {/* O padding fica no View interno: o SafeAreaView nativo do RN pode
+              ignorar paddingHorizontal aplicado diretamente nele no iOS. */}
+          <SafeAreaView>
+            <View style={styles.capaHeader}>
+              <TouchableOpacity
+                style={styles.capaBotao}
+                onPress={() => navigation.goBack()}
+                accessibilityRole="button"
+                accessibilityLabel="Voltar"
+              >
+                <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.capaBotao}
+                onPress={compartilhar}
+                accessibilityRole="button"
+                accessibilityLabel="Compartilhar evento"
+              >
+                <Ionicons name="share-outline" size={20} color={colors.textPrimary} />
+              </TouchableOpacity>
+            </View>
           </SafeAreaView>
 
           <View style={styles.dataBadge}>
@@ -162,19 +166,21 @@ export default function EventoDetalheScreen({
         </View>
       </ScrollView>
 
-      <SafeAreaView style={styles.footer}>
-        {vagasEsgotadas && !evento.confirmado ? (
-          <Button label="Vagas esgotadas" disabled />
-        ) : (
-          <Button
-            label={evento.confirmado ? 'Cancelar Presença' : 'Confirmar Presença'}
-            variant={evento.confirmado ? 'destrutivo' : 'primary'}
-            icon={evento.confirmado ? 'close' : undefined}
-            iconPosition="esquerda"
-            loading={salvando}
-            onPress={alternarPresenca}
-          />
-        )}
+      <SafeAreaView style={styles.footerSafe}>
+        <View style={styles.footer}>
+          {vagasEsgotadas && !evento.confirmado ? (
+            <Button label="Vagas esgotadas" disabled />
+          ) : (
+            <Button
+              label={evento.confirmado ? 'Cancelar Presença' : 'Confirmar Presença'}
+              variant={evento.confirmado ? 'destrutivo' : 'primary'}
+              icon={evento.confirmado ? 'close' : undefined}
+              iconPosition="esquerda"
+              loading={salvando}
+              onPress={alternarPresenca}
+            />
+          )}
+        </View>
       </SafeAreaView>
     </View>
   );
@@ -288,11 +294,13 @@ const styles = StyleSheet.create({
     fontSize: fontSize.sm,
     color: colors.textSecondary,
   },
-  footer: {
-    paddingHorizontal: spacing.xl,
-    paddingTop: spacing.lg,
+  footerSafe: {
     borderTopWidth: 1,
     borderTopColor: colors.divider,
     backgroundColor: colors.bgPrimary,
+  },
+  footer: {
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.lg,
   },
 });
