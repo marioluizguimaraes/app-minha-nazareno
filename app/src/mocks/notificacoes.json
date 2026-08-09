@@ -1,34 +1,62 @@
 [
   {
     "id": "ntf_001",
-    "titulo": "Encontro de Jovens confirmado",
-    "mensagem": "Sua presença no Encontro de Jovens foi confirmada.",
-    "categoria": "eventos",
-    "dataHora": "2026-08-08T10:12:00",
-    "lida": false
+    "titulo": "Contribuição confirmada",
+    "mensagem": "Seu dízimo de R$ 200,00 foi processado com sucesso",
+    "categoria": "dizimos",
+    "dataHora": "2026-08-08T09:15:00",
+    "lida": false,
+    "tipoConteudo": "contribuicao",
+    "conteudoId": null
   },
   {
     "id": "ntf_002",
-    "titulo": "Novo aviso publicado",
-    "mensagem": "Mudança no horário do culto de quarta.",
-    "categoria": "avisos",
-    "dataHora": "2026-08-07T18:05:00",
-    "lida": false
+    "titulo": "Lembrete de evento",
+    "mensagem": "Encontro de Jovens começa em 2 horas",
+    "categoria": "eventos",
+    "dataHora": "2026-08-08T07:30:00",
+    "lida": false,
+    "tipoConteudo": "evento",
+    "conteudoId": "evt_002"
   },
   {
     "id": "ntf_003",
-    "titulo": "Campanha do Agasalho",
-    "mensagem": "A campanha começou! Veja como participar.",
+    "titulo": "Novo aviso publicado",
+    "mensagem": "Campanha do Agasalho: inscrições abertas",
     "categoria": "avisos",
-    "dataHora": "2026-08-05T09:02:00",
-    "lida": false
+    "dataHora": "2026-08-07T18:42:00",
+    "lida": true,
+    "tipoConteudo": "aviso",
+    "conteudoId": "avs_002"
   },
   {
     "id": "ntf_004",
-    "titulo": "Contribuição registrada",
-    "mensagem": "Recebemos sua contribuição. Obrigado!",
-    "categoria": "dizimos",
-    "dataHora": "2026-08-01T08:30:00",
-    "lida": true
+    "titulo": "Atualização do seu grupo",
+    "mensagem": "Célula Vida Nova mudou de horário para 20h",
+    "categoria": "grupos",
+    "dataHora": "2026-08-07T14:20:00",
+    "lida": true,
+    "tipoConteudo": "grupo",
+    "conteudoId": "grp_001"
+  },
+  {
+    "id": "ntf_005",
+    "titulo": "Nova pregação publicada",
+    "mensagem": "\"O Poder da Gratidão\" já está disponível para leitura e vídeo",
+    "categoria": "estudos",
+    "dataHora": "2026-08-04T21:10:00",
+    "lida": true,
+    "tipoConteudo": "pregacao",
+    "conteudoId": "prg_001"
+  },
+  {
+    "id": "ntf_006",
+    "titulo": "Inscrição confirmada",
+    "mensagem": "Você está inscrito no evento Conferência de Missões",
+    "categoria": "eventos",
+    "dataHora": "2026-08-03T16:05:00",
+    "lida": true,
+    "tipoConteudo": "evento",
+    "conteudoId": "evt_009"
   }
 ]

@@ -62,6 +62,9 @@ export default function HomeScreen({ navigation }: InicioScreenProps<'Home'>) {
     carregar();
   }, [carregar]);
 
+  // Ao voltar da Central de Notificações, o contador do sino pode ter mudado.
+  useEffect(() => navigation.addListener('focus', carregar), [navigation, carregar]);
+
   const { refreshing, onRefresh } = usePullToRefresh(carregar);
 
   /** Destinos já construídos. `undefined` deixa o atalho inerte. */
@@ -102,7 +105,11 @@ export default function HomeScreen({ navigation }: InicioScreenProps<'Home'>) {
             <Text style={styles.hello}>Olá, {primeiroNome}! 👋</Text>
             <Text style={styles.helloSub}>Que bom ter você aqui!</Text>
           </View>
-          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Notificações">
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel="Notificações"
+            onPress={() => navigation.navigate('NotificacoesLista')}
+          >
             <Ionicons name="notifications-outline" size={28} color={colors.textPrimary} />
             {naoLidas > 0 && (
               <View style={styles.badge}>

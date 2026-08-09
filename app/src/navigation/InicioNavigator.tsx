@@ -7,16 +7,18 @@ import AvisosScreen from '@screens/AvisosScreen';
 import AvisoDetalheScreen from '@screens/AvisoDetalheScreen';
 import GruposScreen from '@screens/GruposScreen';
 import GrupoDetalheScreen from '@screens/GrupoDetalheScreen';
+import NotificacoesScreen from '@screens/NotificacoesScreen';
+import PreferenciasNotificacaoScreen from '@screens/PreferenciasNotificacaoScreen';
 import type { InicioStackParamList } from './types';
 
 const Stack = createStackNavigator<InicioStackParamList>();
 
 /**
  * Aba Início: Home → Agenda → Detalhe do Evento, Meus Eventos (Fase 3),
- * Avisos → Detalhe do Aviso (Fase 9) e Pequenos Grupos → Detalhe do Grupo
- * (Fase 4 — acessados exclusivamente pelo atalho da Home, RF-004). Cada
- * tela desenha seu próprio cabeçalho, por isso o header nativo fica
- * desligado.
+ * Avisos → Detalhe do Aviso (Fase 9), Pequenos Grupos → Detalhe do Grupo
+ * (Fase 4 — acessados exclusivamente pelo atalho da Home, RF-004) e o sino
+ * de Notificações → Preferências (Fase 10). Cada tela desenha seu próprio
+ * cabeçalho, por isso o header nativo fica desligado.
  */
 export function InicioNavigator() {
   return (
@@ -29,6 +31,8 @@ export function InicioNavigator() {
       <Stack.Screen name="AvisoDetalhe" component={AvisoDetalheScreen} />
       <Stack.Screen name="GruposLista" component={GruposScreen} />
       <Stack.Screen name="GrupoDetalhe" component={GrupoDetalheScreen} />
+      <Stack.Screen name="NotificacoesLista" component={NotificacoesScreen} />
+      <Stack.Screen name="Preferencias" component={PreferenciasNotificacaoScreen} />
     </Stack.Navigator>
   );
 }

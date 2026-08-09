@@ -8,6 +8,8 @@
 
 const DIAS_DA_SEMANA = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 
+const DIAS_ABREVIADOS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
 const MESES_ABREVIADOS = [
   'JAN',
   'FEV',
@@ -198,6 +200,38 @@ export function recorrenciaSemanal(diaSemana: number, horario: string) {
 /** Nome do dia da semana por extenso, para o chip de filtro. Ex: 4 → "Quinta". */
 export function nomeDoDiaSemana(diaSemana: number) {
   return DIAS_DA_SEMANA[diaSemana];
+}
+
+/** Hora com minutos sempre visíveis, no formato "HH:MM". Ex: "09:15". */
+export function horaHHMM(iso: string) {
+  const data = new Date(iso);
+  return `${String(data.getHours()).padStart(2, '0')}:${String(data.getMinutes()).padStart(2, '0')}`;
+}
+
+/** Dia da semana abreviado + hora, para itens mais antigos. Ex: "Ter • 21:10". */
+export function diaAbreviadoEHora(iso: string) {
+  const data = new Date(iso);
+  return `${DIAS_ABREVIADOS[data.getDay()]} • ${horaHHMM(iso)}`;
+}
+
+/**
+ * Rótulo do agrupamento por período relativo ao momento atual — usado na
+ * Central de Notificações (RF-072): "Hoje", "Ontem", "Esta semana" ou
+ * "Mais antigas".
+ */
+export function rotuloPeriodoRelativo(iso: string, agora: Date) {
+  const data = new Date(iso);
+  const inicioHoje = new Date(agora);
+  inicioHoje.setHours(0, 0, 0, 0);
+  const inicioOntem = new Date(inicioHoje);
+  inicioOntem.setDate(inicioOntem.getDate() - 1);
+  const inicioSemana = new Date(inicioHoje);
+  inicioSemana.setDate(inicioSemana.getDate() - 7);
+
+  if (data >= inicioHoje) return 'Hoje';
+  if (data >= inicioOntem) return 'Ontem';
+  if (data >= inicioSemana) return 'Esta semana';
+  return 'Mais antigas';
 }
 
 /** Dia da semana + hora, como aparece nos cards de evento. Ex: "Sábado • 19h". */

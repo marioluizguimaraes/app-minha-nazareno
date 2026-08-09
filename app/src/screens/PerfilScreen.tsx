@@ -97,7 +97,8 @@ export default function PerfilScreen({ navigation }: AppTabScreenProps<'Perfil'>
           <TouchableOpacity
             accessibilityRole="button"
             accessibilityLabel="Configurações"
-            onPress={() => emBreve('Preferências de Notificação', 'Fase 10')}
+            // RF-073: a tela vive na pilha da aba irmã Início.
+            onPress={() => navigation.navigate('Inicio', { screen: 'Preferencias' })}
           >
             <Ionicons name="settings-outline" size={26} color={colors.accentOlive} />
           </TouchableOpacity>
@@ -187,7 +188,8 @@ export default function PerfilScreen({ navigation }: AppTabScreenProps<'Perfil'>
           <OpcaoItem
             label="Notificações"
             icon="notifications-outline"
-            onPress={() => emBreve('Preferências de Notificação', 'Fase 10')}
+            // RF-073: a tela vive na pilha da aba irmã Início.
+            onPress={() => navigation.navigate('Inicio', { screen: 'Preferencias' })}
           />
           <OpcaoItem
             label="Privacidade e Segurança"

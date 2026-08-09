@@ -39,6 +39,8 @@ export type InicioStackParamList = {
   AvisoDetalhe: { avisoId: string };
   GruposLista: undefined;
   GrupoDetalhe: { grupoId: string };
+  NotificacoesLista: undefined;
+  Preferencias: undefined;
 };
 
 /**
