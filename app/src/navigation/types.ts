@@ -19,7 +19,7 @@ export type RootStackParamList = {
 /** As 5 abas principais (seção 2.1 dos requisitos). */
 export type AppTabParamList = {
   Inicio: NavigatorScreenParams<InicioStackParamList> | undefined;
-  Servir: undefined;
+  Servir: NavigatorScreenParams<ServirStackParamList> | undefined;
   Conteudos: NavigatorScreenParams<ConteudosStackParamList> | undefined;
   Dizimos: NavigatorScreenParams<DizimosStackParamList> | undefined;
   Perfil: undefined;
@@ -37,6 +37,15 @@ export type InicioStackParamList = {
   MeusEventos: undefined;
   AvisosLista: undefined;
   AvisoDetalhe: { avisoId: string };
+};
+
+/**
+ * Aba Servir: Ministérios e a escalação de quem já serve (Fase 5).
+ */
+export type ServirStackParamList = {
+  MinisteriosLista: undefined;
+  MinisterioDetalhe: { ministerioId: string };
+  Escalacao: undefined;
 };
 
 /**
@@ -90,6 +99,11 @@ export type InicioScreenProps<T extends keyof InicioStackParamList> = StackScree
 
 export type ConteudosScreenProps<T extends keyof ConteudosStackParamList> = StackScreenProps<
   ConteudosStackParamList,
+  T
+>;
+
+export type ServirScreenProps<T extends keyof ServirStackParamList> = StackScreenProps<
+  ServirStackParamList,
   T
 >;
 

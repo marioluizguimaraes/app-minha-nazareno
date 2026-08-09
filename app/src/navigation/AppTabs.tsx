@@ -1,9 +1,9 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import PerfilScreen from '@screens/PerfilScreen';
-import { EmBreveScreen } from '@screens/EmBreveScreen';
 import { DizimosNavigator } from './DizimosNavigator';
 import { InicioNavigator } from './InicioNavigator';
+import { ServirNavigator } from './ServirNavigator';
 import { ConteudosNavigator } from './ConteudosNavigator';
 import { colors, fontSize } from '@constants/index';
 import type { AppTabParamList } from './types';
@@ -21,8 +21,6 @@ const ICONES: Record<
   Dizimos: ['heart', 'heart-outline'],
   Perfil: ['person', 'person-outline'],
 };
-
-const ServirScreen = () => <EmBreveScreen titulo="Servir" fase="Fase 5" />;
 
 /** Bottom Tab Bar — 5 abas fixas (RF-007, seção 2.1). */
 export function AppTabs() {
@@ -44,7 +42,7 @@ export function AppTabs() {
       })}
     >
       <Tab.Screen name="Inicio" component={InicioNavigator} options={{ title: 'Início' }} />
-      <Tab.Screen name="Servir" component={ServirScreen} />
+      <Tab.Screen name="Servir" component={ServirNavigator} />
       <Tab.Screen
         name="Conteudos"
         component={ConteudosNavigator}

@@ -176,6 +176,12 @@ export default function PerfilScreen({ navigation }: AppTabScreenProps<'Perfil'>
             onPress={() => navigation.navigate('Inicio', { screen: 'MeusEventos' })}
           />
           <OpcaoItem
+            label="Minha Escalação"
+            icon="hand-left-outline"
+            // RF-106: a tela vive na pilha da aba irmã Servir.
+            onPress={() => navigation.navigate('Servir', { screen: 'Escalacao' })}
+          />
+          <OpcaoItem
             label="Notificações"
             icon="notifications-outline"
             onPress={() => emBreve('Preferências de Notificação', 'Fase 10')}
