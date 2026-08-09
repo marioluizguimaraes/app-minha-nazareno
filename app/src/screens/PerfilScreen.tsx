@@ -40,15 +40,10 @@ export default function PerfilScreen({ navigation }: AppTabScreenProps<'Perfil'>
     carregar();
   }, [carregar]);
 
-  const { refreshing, onRefresh } = usePullToRefresh(carregar);
+  // Ao voltar de Editar Perfil, os dados exibidos aqui podem ter mudado.
+  useEffect(() => navigation.addListener('focus', carregar), [navigation, carregar]);
 
-  /**
-   * Os destinos abaixo pertencem a fases posteriores do plano. Enquanto não
-   * existem, avisar é melhor do que um toque que não faz nada.
-   */
-  function emBreve(tela: string, fase: string) {
-    Alert.alert(tela, `Esta tela será construída na ${fase}.`);
-  }
+  const { refreshing, onRefresh } = usePullToRefresh(carregar);
 
   function confirmarSaida() {
     Alert.alert('Sair da conta', 'Tem certeza que deseja sair?', [
@@ -114,7 +109,8 @@ export default function PerfilScreen({ navigation }: AppTabScreenProps<'Perfil'>
               style={styles.cameraButton}
               accessibilityRole="button"
               accessibilityLabel="Alterar foto"
-              onPress={() => emBreve('Editar Perfil', 'Fase 10')}
+              // RF-090: a tela vive na pilha da aba irmã Início.
+              onPress={() => navigation.navigate('Inicio', { screen: 'EditarPerfil' })}
             >
               <Ionicons name="camera-outline" size={18} color={colors.accentOlive} />
             </TouchableOpacity>
@@ -125,7 +121,7 @@ export default function PerfilScreen({ navigation }: AppTabScreenProps<'Perfil'>
             <Button
               label="Editar Perfil"
               variant="secondary"
-              onPress={() => emBreve('Editar Perfil', 'Fase 10')}
+              onPress={() => navigation.navigate('Inicio', { screen: 'EditarPerfil' })}
             />
           </View>
         </View>
@@ -195,7 +191,9 @@ export default function PerfilScreen({ navigation }: AppTabScreenProps<'Perfil'>
             label="Privacidade e Segurança"
             icon="lock-closed-outline"
             ultimo
-            onPress={() => emBreve('Privacidade e Segurança', 'Fase 10')}
+            // Reaproveita a Política de Privacidade — não há um conteúdo
+            // de segurança separado especificado (RF-093).
+            onPress={() => navigation.navigate('Inicio', { screen: 'PoliticaPrivacidade' })}
           />
         </View>
 
@@ -206,18 +204,18 @@ export default function PerfilScreen({ navigation }: AppTabScreenProps<'Perfil'>
             label="Sobre o App"
             icon="information-circle-outline"
             valor={VERSAO_APP}
-            onPress={() => emBreve('Sobre o App', 'Fase 10')}
+            onPress={() => navigation.navigate('Inicio', { screen: 'SobreApp' })}
           />
           <OpcaoItem
             label="Termos de Uso"
             icon="document-text-outline"
-            onPress={() => emBreve('Termos de Uso', 'Fase 10')}
+            onPress={() => navigation.navigate('Inicio', { screen: 'TermosUso' })}
           />
           <OpcaoItem
             label="Política de Privacidade"
             icon="shield-checkmark-outline"
             ultimo
-            onPress={() => emBreve('Política de Privacidade', 'Fase 10')}
+            onPress={() => navigation.navigate('Inicio', { screen: 'PoliticaPrivacidade' })}
           />
         </View>
 

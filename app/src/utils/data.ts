@@ -96,6 +96,32 @@ export function diaMesAnoPorExtenso(isoData: string) {
   return `${data.getDate()} de ${MESES_POR_EXTENSO[data.getMonth()]} de ${data.getFullYear()}`;
 }
 
+/** Data-only ISO → "DD/MM/AAAA", para preencher o campo de Editar Perfil. */
+export function dataCurtaBR(isoData: string) {
+  const data = dataLocalDeIsoCurto(isoData);
+  const dia = String(data.getDate()).padStart(2, '0');
+  const mes = String(data.getMonth() + 1).padStart(2, '0');
+  return `${dia}/${mes}/${data.getFullYear()}`;
+}
+
+/**
+ * "DD/MM/AAAA" digitado no formulário → data-only ISO. `null` quando o
+ * valor ainda está incompleto ou não é uma data válida.
+ */
+export function isoDeDataCurtaBR(valor: string): string | null {
+  const digitos = valor.replace(/\D/g, '');
+  if (digitos.length !== 8) return null;
+
+  const dia = Number(digitos.slice(0, 2));
+  const mes = Number(digitos.slice(2, 4));
+  const ano = Number(digitos.slice(4, 8));
+  const data = new Date(ano, mes - 1, dia);
+  const valida = data.getFullYear() === ano && data.getMonth() === mes - 1 && data.getDate() === dia;
+  if (!valida) return null;
+
+  return `${ano}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+}
+
 /** Duração em "MM:SS" ou "H:MM:SS", usada em áudio e vídeo. */
 export function duracao(segundos: number) {
   const h = Math.floor(segundos / 3600);

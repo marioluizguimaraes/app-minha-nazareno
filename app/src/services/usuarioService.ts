@@ -118,6 +118,29 @@ export async function getUsuario(): Promise<Usuario> {
   return usuarioAtual;
 }
 
+/** Dados editáveis no formulário de Editar Perfil (RF-090). */
+export interface DadosEditaveisUsuario {
+  nome: string;
+  email: string;
+  telefone: string;
+  dataNascimento: string;
+}
+
+/** Atualização de dados pessoais — nome, e-mail, telefone e data de nascimento (RF-090). */
+export async function atualizarUsuario(dados: DadosEditaveisUsuario): Promise<Usuario> {
+  await aguardar(LATENCIA_SIMULADA_MS);
+
+  if (!dados.nome.trim()) {
+    throw new Error('Informe seu nome completo.');
+  }
+  if (!dados.email.includes('@')) {
+    throw new Error('Informe um e-mail válido.');
+  }
+
+  usuarioAtual = { ...usuarioAtual, ...dados };
+  return usuarioAtual;
+}
+
 /**
  * Logout (RF-094).
  * Quando houver backend, é aqui que o token sai do SecureStore e a sessão

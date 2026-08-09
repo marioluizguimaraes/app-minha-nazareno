@@ -13,6 +13,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { AuthBackground, BackButton, Button, Card, Input, StepIndicator } from '@components/index';
 import { colors, spacing, fontSize, radius, PASSOS_CADASTRO } from '@constants/index';
 import { criarUsuario } from '@services/usuarioService';
+import { formatarTelefone } from '@utils/mascaras';
 import type { CadastroScreenProps } from '@navigation/types';
 
 /**
@@ -26,13 +27,6 @@ export default function CadastroDadosScreen({ navigation }: CadastroScreenProps<
   const [senha, setSenha] = useState('');
   const [aceiteTermos, setAceiteTermos] = useState(false);
   const [enviando, setEnviando] = useState(false);
-
-  function formatarTelefone(value: string) {
-    const digits = value.replace(/\D/g, '').slice(0, 11);
-    if (digits.length <= 2) return `(${digits}`;
-    if (digits.length <= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-  }
 
   const podeAvancar = aceiteTermos && Boolean(nome && email && telefone && senha);
 
