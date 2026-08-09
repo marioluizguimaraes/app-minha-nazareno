@@ -1,0 +1,98 @@
+[
+  {
+    "id": "avs_001",
+    "titulo": "Batismo nas Águas",
+    "categoria": "institucional",
+    "urgente": true,
+    "resumo": "Inscrições abertas! Fale com a secretaria para mais informações.",
+    "conteudo": "O batismo nas águas é um passo de fé e obediência a Jesus. É a oportunidade de declarar publicamente a sua decisão de seguir a Cristo.\n\nPara participar, é necessário já ter feito a profissão de fé e estar em comunhão com a igreja.\n\nApós a inscrição, nossa equipe entrará em contato para orientar sobre o encontro preparatório e todos os detalhes.",
+    "imagemUrl": null,
+    "dataPublicacao": "2026-08-07T18:00:00",
+    "prazoLimite": "2026-08-20",
+    "localEvento": "Templo Sede - Batistério",
+    "dataHoraEvento": "2026-08-23T18:00:00",
+    "contato": {
+      "label": "Fale com a secretaria",
+      "telefone": "(84) 3333-4444",
+      "horarioAtendimento": "Seg a Sex, 8h às 17h"
+    },
+    "cta": {
+      "label": "Quero me Inscrever"
+    }
+  },
+  {
+    "id": "avs_002",
+    "titulo": "Campanha do Agasalho",
+    "categoria": "campanhas",
+    "urgente": false,
+    "resumo": "Doe amor! Estamos arrecadando agasalhos até o dia 30/06.",
+    "conteudo": "Estamos arrecadando agasalhos em bom estado para as famílias atendidas pela nossa ação social.\n\nAs doações podem ser entregues na secretaria da igreja de segunda a sexta, das 8h às 17h.",
+    "imagemUrl": null,
+    "dataPublicacao": "2026-08-05T09:00:00",
+    "prazoLimite": "2026-08-30",
+    "localEvento": "Secretaria da igreja",
+    "dataHoraEvento": null,
+    "contato": null,
+    "cta": null
+  },
+  {
+    "id": "avs_003",
+    "titulo": "Ensaio Geral do Coral",
+    "categoria": "institucional",
+    "urgente": false,
+    "resumo": "Participe do ensaio deste sábado às 15h no auditório principal.",
+    "conteudo": "O ensaio geral do coral acontece neste sábado e é aberto a todos os integrantes que vão participar da apresentação do próximo culto de celebração.\n\nChegue com 15 minutos de antecedência para a afinação.",
+    "imagemUrl": null,
+    "dataPublicacao": "2026-08-04T14:00:00",
+    "prazoLimite": null,
+    "localEvento": "Auditório Principal",
+    "dataHoraEvento": "2026-08-09T15:00:00",
+    "contato": null,
+    "cta": null
+  },
+  {
+    "id": "avs_004",
+    "titulo": "Manutenção do Estacionamento",
+    "categoria": "institucional",
+    "urgente": false,
+    "resumo": "Manutenção no estacionamento neste domingo (09/08).",
+    "conteudo": "Neste domingo faremos manutenção no piso do estacionamento principal. Parte das vagas ficará indisponível durante o culto da manhã.\n\nPedimos a compreensão e sugerimos chegar com um pouco mais de antecedência.",
+    "imagemUrl": null,
+    "dataPublicacao": "2026-08-03T11:00:00",
+    "prazoLimite": null,
+    "localEvento": "Estacionamento - Templo Sede",
+    "dataHoraEvento": "2026-08-09T08:00:00",
+    "contato": null,
+    "cta": null
+  },
+  {
+    "id": "avs_005",
+    "titulo": "Dízimos e Ofertas",
+    "categoria": "institucional",
+    "urgente": false,
+    "resumo": "Sua contribuição faz a diferença na missão da nossa igreja.",
+    "conteudo": "Sua contribuição sustenta a obra e alcança vidas através dos ministérios da igreja.\n\nVocê pode contribuir de forma segura e prática direto pelo app, na aba Dízimos.",
+    "imagemUrl": null,
+    "dataPublicacao": "2026-08-02T10:00:00",
+    "prazoLimite": null,
+    "localEvento": null,
+    "dataHoraEvento": null,
+    "contato": null,
+    "cta": null
+  },
+  {
+    "id": "avs_006",
+    "titulo": "Conferência Nazasul 2026",
+    "categoria": "campanhas",
+    "urgente": false,
+    "resumo": "Dias 12 a 14 de setembro. Inscrições em breve!",
+    "conteudo": "A Conferência Nazasul reúne toda a nossa comunidade em três dias de louvor, palavra e comunhão.\n\nAs inscrições abrem em breve — fique atento aos nossos avisos e redes sociais.",
+    "imagemUrl": null,
+    "dataPublicacao": "2026-07-30T09:00:00",
+    "prazoLimite": "2026-09-12",
+    "localEvento": "Templo Sede",
+    "dataHoraEvento": "2026-09-12T19:00:00",
+    "contato": null,
+    "cta": null
+  }
+]

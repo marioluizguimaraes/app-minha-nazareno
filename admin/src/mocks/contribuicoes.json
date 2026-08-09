@@ -1,0 +1,101 @@
+[
+  {
+    "id": "ctb_001",
+    "usuarioId": "usr_001",
+    "tipo": "dizimo",
+    "campanhaId": null,
+    "valor": 200.0,
+    "metodo": "pix",
+    "status": "confirmado",
+    "dataHora": "2026-08-07T14:32:00",
+    "codigoTransacao": "E9A3F2D1C7B84E5A"
+  },
+  {
+    "id": "ctb_002",
+    "usuarioId": "usr_001",
+    "tipo": "oferta",
+    "campanhaId": null,
+    "valor": 100.0,
+    "metodo": "pix",
+    "status": "confirmado",
+    "dataHora": "2026-08-03T10:15:00",
+    "codigoTransacao": "A1B2C3D4E5F60718"
+  },
+  {
+    "id": "ctb_003",
+    "usuarioId": "usr_001",
+    "tipo": "campanha",
+    "campanhaId": "cmp_001",
+    "valor": 50.0,
+    "metodo": "pix",
+    "status": "confirmado",
+    "dataHora": "2026-08-01T09:40:00",
+    "codigoTransacao": "B7C8D9E0F1A2B3C4"
+  },
+  {
+    "id": "ctb_004",
+    "usuarioId": "usr_001",
+    "tipo": "dizimo",
+    "campanhaId": null,
+    "valor": 200.0,
+    "metodo": "pix",
+    "status": "confirmado",
+    "dataHora": "2026-07-27T18:05:00",
+    "codigoTransacao": "C4D5E6F7A8B9C0D1"
+  },
+  {
+    "id": "ctb_005",
+    "usuarioId": "usr_001",
+    "tipo": "oferta",
+    "campanhaId": null,
+    "valor": 80.0,
+    "metodo": "cartao",
+    "status": "confirmado",
+    "dataHora": "2026-07-20T11:22:00",
+    "codigoTransacao": "D1E2F3A4B5C6D7E8"
+  },
+  {
+    "id": "ctb_006",
+    "usuarioId": "usr_001",
+    "tipo": "campanha",
+    "campanhaId": "cmp_003",
+    "valor": 120.0,
+    "metodo": "pix",
+    "status": "confirmado",
+    "dataHora": "2026-07-12T16:48:00",
+    "codigoTransacao": "E8F9A0B1C2D3E4F5"
+  },
+  {
+    "id": "ctb_007",
+    "usuarioId": "usr_001",
+    "tipo": "dizimo",
+    "campanhaId": null,
+    "valor": 200.0,
+    "metodo": "pix",
+    "status": "confirmado",
+    "dataHora": "2026-06-28T19:30:00",
+    "codigoTransacao": "F5A6B7C8D9E0F1A2"
+  },
+  {
+    "id": "ctb_008",
+    "usuarioId": "usr_001",
+    "tipo": "oferta",
+    "campanhaId": null,
+    "valor": 90.0,
+    "metodo": "pix",
+    "status": "confirmado",
+    "dataHora": "2026-06-15T08:12:00",
+    "codigoTransacao": "A2B3C4D5E6F7A8B9"
+  },
+  {
+    "id": "ctb_009",
+    "usuarioId": "usr_001",
+    "tipo": "missoes",
+    "campanhaId": null,
+    "valor": 300.0,
+    "metodo": "pix",
+    "status": "confirmado",
+    "dataHora": "2026-05-10T13:00:00",
+    "codigoTransacao": "B9C0D1E2F3A4B5C6"
+  }
+]

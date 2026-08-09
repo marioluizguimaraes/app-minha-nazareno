@@ -1,0 +1,14 @@
+{
+  "categorias": {
+    "eventos": true,
+    "avisos": true,
+    "dizimos": true,
+    "grupos": true,
+    "estudos": false,
+    "aoVivo": true
+  },
+  "canais": {
+    "push": true,
+    "email": false
+  }
+}

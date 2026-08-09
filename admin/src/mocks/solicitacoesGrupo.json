@@ -1,0 +1,82 @@
+[
+  {
+    "id": "solg_001",
+    "grupoId": "grp_001",
+    "grupoNome": "Célula Vida Nova",
+    "usuarioId": "usr_010",
+    "usuarioNome": "Marcos Silva",
+    "dataSolicitacao": "2026-08-02T11:00:00",
+    "mensagem": "Gostaria de participar do grupo.",
+    "status": "pendente"
+  },
+  {
+    "id": "solg_002",
+    "grupoId": "grp_001",
+    "grupoNome": "Célula Vida Nova",
+    "usuarioId": "usr_011",
+    "usuarioNome": "Pedro Costa",
+    "dataSolicitacao": "2026-08-03T12:00:00",
+    "mensagem": "Gostaria de participar do grupo.",
+    "status": "pendente"
+  },
+  {
+    "id": "solg_003",
+    "grupoId": "grp_002",
+    "grupoNome": "Grupo de Casais Aliança",
+    "usuarioId": "usr_010",
+    "usuarioNome": "Marcos Silva",
+    "dataSolicitacao": "2026-08-04T13:00:00",
+    "mensagem": "Gostaria de participar do grupo.",
+    "status": "pendente"
+  },
+  {
+    "id": "solg_004",
+    "grupoId": "grp_002",
+    "grupoNome": "Grupo de Casais Aliança",
+    "usuarioId": "usr_011",
+    "usuarioNome": "Pedro Costa",
+    "dataSolicitacao": "2026-08-05T14:00:00",
+    "mensagem": "Gostaria de participar do grupo.",
+    "status": "pendente"
+  },
+  {
+    "id": "solg_005",
+    "grupoId": "grp_003",
+    "grupoNome": "Célula Jovens Kairós",
+    "usuarioId": "usr_010",
+    "usuarioNome": "Marcos Silva",
+    "dataSolicitacao": "2026-08-06T15:00:00",
+    "mensagem": "Gostaria de participar do grupo.",
+    "status": "pendente"
+  },
+  {
+    "id": "solg_006",
+    "grupoId": "grp_003",
+    "grupoNome": "Célula Jovens Kairós",
+    "usuarioId": "usr_011",
+    "usuarioNome": "Pedro Costa",
+    "dataSolicitacao": "2026-08-07T16:00:00",
+    "mensagem": "Gostaria de participar do grupo.",
+    "status": "pendente"
+  },
+  {
+    "id": "solg_007",
+    "grupoId": "grp_004",
+    "grupoNome": "Círculo de Mulheres Ester",
+    "usuarioId": "usr_010",
+    "usuarioNome": "Marcos Silva",
+    "dataSolicitacao": "2026-08-08T17:00:00",
+    "mensagem": "Gostaria de participar do grupo.",
+    "status": "pendente"
+  },
+  {
+    "id": "solg_008",
+    "grupoId": "grp_004",
+    "grupoNome": "Círculo de Mulheres Ester",
+    "usuarioId": "usr_011",
+    "usuarioNome": "Pedro Costa",
+    "dataSolicitacao": "2026-08-01T10:00:00",
+    "mensagem": "Gostaria de participar do grupo.",
+    "status": "pendente"
+  }
+]

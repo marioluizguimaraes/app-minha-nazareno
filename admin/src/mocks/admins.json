@@ -1,0 +1,70 @@
+[
+  {
+    "id": "adm_001",
+    "nome": "Marcos Silva",
+    "email": "marcos.silva@nazareno.org",
+    "papeis": [
+      "administrador_geral"
+    ],
+    "ativo": true,
+    "ultimoAcesso": "2026-08-09T08:12:00",
+    "fotoUrl": null
+  },
+  {
+    "id": "adm_002",
+    "nome": "Renata Costa",
+    "email": "renata.costa@nazareno.org",
+    "papeis": [
+      "secretaria"
+    ],
+    "ativo": true,
+    "ultimoAcesso": "2026-08-08T17:40:00",
+    "fotoUrl": null
+  },
+  {
+    "id": "adm_003",
+    "nome": "João Pereira",
+    "email": "joao.pereira@nazareno.org",
+    "papeis": [
+      "tesouraria"
+    ],
+    "ativo": true,
+    "ultimoAcesso": "2026-08-07T14:05:00",
+    "fotoUrl": null
+  },
+  {
+    "id": "adm_004",
+    "nome": "Juliana Alves",
+    "email": "juliana.alves@nazareno.org",
+    "papeis": [
+      "lider_grupo"
+    ],
+    "ativo": true,
+    "ultimoAcesso": "2026-08-09T07:55:00",
+    "fotoUrl": null,
+    "usuarioIdVinculado": "usr_013"
+  },
+  {
+    "id": "adm_005",
+    "nome": "Rafael Costa",
+    "email": "rafael.costa@nazareno.org",
+    "papeis": [
+      "lider_ministerio"
+    ],
+    "ativo": true,
+    "ultimoAcesso": "2026-08-06T20:10:00",
+    "fotoUrl": null,
+    "usuarioIdVinculado": "usr_016"
+  },
+  {
+    "id": "adm_006",
+    "nome": "Beatriz Alves",
+    "email": "beatriz.alves@nazareno.org",
+    "papeis": [
+      "editor_conteudo"
+    ],
+    "ativo": false,
+    "ultimoAcesso": "2026-07-20T11:30:00",
+    "fotoUrl": null
+  }
+]

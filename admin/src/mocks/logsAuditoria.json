@@ -1,0 +1,102 @@
+[
+  {
+    "id": "log_001",
+    "adminId": "adm_001",
+    "adminNome": "Marcos Silva",
+    "acao": "criou",
+    "entidade": "evento",
+    "entidadeId": "evt_011",
+    "dataHora": "2026-08-09T9:00:00",
+    "detalhes": "Criou o evento \"Encontro de Casais\""
+  },
+  {
+    "id": "log_002",
+    "adminId": "adm_002",
+    "adminNome": "Renata Costa",
+    "acao": "editou",
+    "entidade": "aviso",
+    "entidadeId": "avs_001",
+    "dataHora": "2026-08-08T10:07:00",
+    "detalhes": "Atualizou o aviso \"Batismo nas Águas\""
+  },
+  {
+    "id": "log_003",
+    "adminId": "adm_003",
+    "adminNome": "João Pereira",
+    "acao": "exportou",
+    "entidade": "contribuicao",
+    "entidadeId": null,
+    "dataHora": "2026-08-07T11:14:00",
+    "detalhes": "Exportou relatório de contribuições (julho/2026)"
+  },
+  {
+    "id": "log_004",
+    "adminId": "adm_001",
+    "adminNome": "Marcos Silva",
+    "acao": "aprovou",
+    "entidade": "solicitacaoGrupo",
+    "entidadeId": "solg_001",
+    "dataHora": "2026-08-06T12:21:00",
+    "detalhes": "Aprovou solicitação de participação em grupo"
+  },
+  {
+    "id": "log_005",
+    "adminId": "adm_004",
+    "adminNome": "Fernanda Lima",
+    "acao": "removeu",
+    "entidade": "membroGrupo",
+    "entidadeId": "grp_001",
+    "dataHora": "2026-08-05T13:28:00",
+    "detalhes": "Removeu membro do grupo \"Célula Vida Nova\""
+  },
+  {
+    "id": "log_006",
+    "adminId": "adm_005",
+    "adminNome": "Carlos Souza",
+    "acao": "criou",
+    "entidade": "escala",
+    "entidadeId": "esc_007",
+    "dataHora": "2026-08-04T14:35:00",
+    "detalhes": "Criou escala de serviço no Ministério de Louvor"
+  },
+  {
+    "id": "log_007",
+    "adminId": "adm_002",
+    "adminNome": "Renata Costa",
+    "acao": "enviou",
+    "entidade": "notificacao",
+    "entidadeId": "ntf_010",
+    "dataHora": "2026-08-03T15:42:00",
+    "detalhes": "Enviou notificação em massa: categoria Eventos"
+  },
+  {
+    "id": "log_008",
+    "adminId": "adm_001",
+    "adminNome": "Marcos Silva",
+    "acao": "editou",
+    "entidade": "papelAcesso",
+    "entidadeId": null,
+    "dataHora": "2026-08-02T16:49:00",
+    "detalhes": "Atualizou a matriz de permissões RBAC"
+  },
+  {
+    "id": "log_009",
+    "adminId": "adm_006",
+    "adminNome": "Beatriz Alves",
+    "acao": "criou",
+    "entidade": "devocional",
+    "entidadeId": "dev_007",
+    "dataHora": "2026-08-01T17:56:00",
+    "detalhes": "Publicou novo devocional"
+  },
+  {
+    "id": "log_010",
+    "adminId": "adm_003",
+    "adminNome": "João Pereira",
+    "acao": "editou",
+    "entidade": "campanha",
+    "entidadeId": "cmp_001",
+    "dataHora": "2026-08-01T18:03:00",
+    "detalhes": "Atualizou a data de encerramento da campanha"
+  }
+]

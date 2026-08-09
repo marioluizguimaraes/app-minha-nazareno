@@ -1,0 +1,53 @@
+[
+  {
+    "id": "cmp_001",
+    "nome": "Campanha do Agasalho",
+    "descricao": "Ajude famílias a enfrentar o frio com doações de roupas e cobertores.",
+    "imagemUrl": null,
+    "valorArrecadado": 6500.0,
+    "valorMeta": 10000.0,
+    "dataEncerramento": "2026-08-20T23:59:59",
+    "textoMotivacional": "Sua contribuição ajuda diretamente famílias da nossa comunidade",
+    "valoresSugeridos": [
+      30.0,
+      50.0,
+      100.0,
+      250.0
+    ],
+    "ativa": true
+  },
+  {
+    "id": "cmp_002",
+    "nome": "Reforma do Templo Sede",
+    "descricao": "Sua contribuição ajuda a ampliar e melhorar nosso espaço para receber mais vidas.",
+    "imagemUrl": null,
+    "valorArrecadado": 4000.0,
+    "valorMeta": 10000.0,
+    "dataEncerramento": "2026-09-07T23:59:59",
+    "textoMotivacional": "Cada tijolo levantado é fruto da generosidade da igreja",
+    "valoresSugeridos": [
+      50.0,
+      100.0,
+      200.0,
+      500.0
+    ],
+    "ativa": true
+  },
+  {
+    "id": "cmp_003",
+    "nome": "Missões Transculturais",
+    "descricao": "Enviamos missionários para levar esperança e o evangelho a lugares que mais precisam.",
+    "imagemUrl": null,
+    "valorArrecadado": 8000.0,
+    "valorMeta": 10000.0,
+    "dataEncerramento": "2026-08-23T23:59:59",
+    "textoMotivacional": "Você faz parte do envio de missionários a campos distantes",
+    "valoresSugeridos": [
+      40.0,
+      80.0,
+      150.0,
+      300.0
+    ],
+    "ativa": true
+  }
+]

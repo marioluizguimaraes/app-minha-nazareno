@@ -1,0 +1,147 @@
+[
+  {
+    "id": "min_001",
+    "nome": "Ministério de Louvor",
+    "categoria": "louvor",
+    "categoriaLabel": "Louvor e Adoração",
+    "descricao": "O Ministério de Louvor tem como propósito conduzir a igreja à presença de Deus através da música e da adoração. Servimos com excelência, unidade e coração sincero.",
+    "imagemUrl": null,
+    "liderId": "usr_010",
+    "liderDesde": 2021,
+    "diasAtuacao": [
+      "domingo",
+      "quinta"
+    ],
+    "oQueVaiFazer": [
+      "Ensaiar semanalmente com a equipe",
+      "Conduzir a adoração nos cultos de domingo e quinta",
+      "Participar de eventos especiais de louvor"
+    ],
+    "aceitaNovosVoluntarios": true,
+    "voluntarioIds": [
+      "usr_001",
+      "usr_020",
+      "usr_021",
+      "usr_022",
+      "usr_023",
+      "usr_024",
+      "usr_025",
+      "usr_026",
+      "usr_027",
+      "usr_028",
+      "usr_029",
+      "usr_030",
+      "usr_031",
+      "usr_032",
+      "usr_033",
+      "usr_034",
+      "usr_035",
+      "usr_036"
+    ]
+  },
+  {
+    "id": "min_002",
+    "nome": "Ministério de Mídia",
+    "categoria": "midia",
+    "categoriaLabel": "Mídia e Tecnologia",
+    "descricao": "O Ministério de Mídia e Tecnologia tem como propósito levar a mensagem de Deus com excelência através da operação de som, câmeras, transmissão e projeção durante os cultos e eventos da igreja.",
+    "imagemUrl": null,
+    "liderId": "usr_016",
+    "liderDesde": 2023,
+    "diasAtuacao": [
+      "domingo",
+      "eventos"
+    ],
+    "oQueVaiFazer": [
+      "Operar câmeras durante os cultos",
+      "Ajudar na transmissão ao vivo",
+      "Configurar equipamentos de som"
+    ],
+    "aceitaNovosVoluntarios": true,
+    "voluntarioIds": [
+      "usr_001",
+      "usr_016",
+      "usr_037",
+      "usr_038",
+      "usr_039",
+      "usr_020",
+      "usr_021",
+      "usr_022",
+      "usr_023",
+      "usr_024",
+      "usr_025",
+      "usr_026"
+    ]
+  },
+  {
+    "id": "min_003",
+    "nome": "Recepção e Boas-vindas",
+    "categoria": "recepcao",
+    "categoriaLabel": "Recepção",
+    "descricao": "O Ministério de Recepção e Boas-vindas é a primeira impressão da igreja para quem chega — acolhendo membros e visitantes com um sorriso e orientação.",
+    "imagemUrl": null,
+    "liderId": "usr_017",
+    "liderDesde": 2022,
+    "diasAtuacao": [
+      "domingo"
+    ],
+    "oQueVaiFazer": [
+      "Receber e orientar visitantes na entrada",
+      "Distribuir materiais e boletins do culto",
+      "Direcionar pessoas até seus lugares"
+    ],
+    "aceitaNovosVoluntarios": true,
+    "voluntarioIds": [
+      "usr_027",
+      "usr_028"
+    ]
+  },
+  {
+    "id": "min_004",
+    "nome": "Ministério Infantil",
+    "categoria": "infantil",
+    "categoriaLabel": "Infantil",
+    "descricao": "O Ministério Infantil cuida das crianças da igreja com carinho e ensina a Palavra de Deus de forma lúdica e acessível para cada faixa etária.",
+    "imagemUrl": null,
+    "liderId": "usr_018",
+    "liderDesde": 2020,
+    "diasAtuacao": [
+      "domingo"
+    ],
+    "oQueVaiFazer": [
+      "Preparar e conduzir a aula das crianças",
+      "Cuidar da segurança e bem-estar durante o culto",
+      "Organizar atividades e brincadeiras temáticas"
+    ],
+    "aceitaNovosVoluntarios": true,
+    "voluntarioIds": [
+      "usr_029",
+      "usr_030",
+      "usr_031"
+    ]
+  },
+  {
+    "id": "min_005",
+    "nome": "Intercessão",
+    "categoria": "intercessao",
+    "categoriaLabel": "Intercessão",
+    "descricao": "O Ministério de Intercessão sustenta em oração a igreja, seus líderes e cada pedido recebido, cobrindo espiritualmente os cultos e eventos.",
+    "imagemUrl": null,
+    "liderId": "usr_019",
+    "liderDesde": 2019,
+    "diasAtuacao": [
+      "quinta",
+      "sabado"
+    ],
+    "oQueVaiFazer": [
+      "Interceder pelos pedidos de oração recebidos",
+      "Cobrir em oração os cultos e eventos da igreja",
+      "Participar dos encontros semanais de intercessão"
+    ],
+    "aceitaNovosVoluntarios": true,
+    "voluntarioIds": [
+      "usr_032",
+      "usr_033"
+    ]
+  }
+]
