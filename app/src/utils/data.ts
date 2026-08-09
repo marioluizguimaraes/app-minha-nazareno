@@ -195,6 +195,11 @@ export function recorrenciaSemanal(diaSemana: number, horario: string) {
   return `${DIAS_NO_PLURAL[diaSemana]} • ${horaFormatada}`;
 }
 
+/** Nome do dia da semana por extenso, para o chip de filtro. Ex: 4 → "Quinta". */
+export function nomeDoDiaSemana(diaSemana: number) {
+  return DIAS_DA_SEMANA[diaSemana];
+}
+
 /** Dia da semana + hora, como aparece nos cards de evento. Ex: "Sábado • 19h". */
 export function diaSemanaEHora(iso: string) {
   const data = new Date(iso);
@@ -202,4 +207,34 @@ export function diaSemanaEHora(iso: string) {
   const minutos = data.getMinutes();
   const horaFormatada = minutos ? `${hora}h${String(minutos).padStart(2, '0')}` : `${hora}h`;
   return `${DIAS_DA_SEMANA[data.getDay()]} • ${horaFormatada}`;
+}
+
+/** Dia da semana por extenso + hora, para o card de próxima escala. Ex: "Domingo, 16 de Agosto • 19h". */
+export function diaSemanaEDataEHora(iso: string) {
+  const data = new Date(iso);
+  const dia = DIAS_POR_EXTENSO[data.getDay()];
+  const mes = MESES_POR_EXTENSO[data.getMonth()];
+  return `${dia}, ${data.getDate()} de ${mes} • ${horaCurta(iso)}`;
+}
+
+const ROTULOS_DIA_ATUACAO: Record<string, string> = {
+  domingo: 'Domingos',
+  segunda: 'Segundas',
+  terca: 'Terças',
+  quarta: 'Quartas',
+  quinta: 'Quintas',
+  sexta: 'Sextas',
+  sabado: 'Sábados',
+  eventos: 'Eventos',
+};
+
+/**
+ * Dias/ocasiões em que um ministério normalmente atua (RF-103).
+ * Recebe tokens livres (dia da semana ou "eventos") e devolve o texto
+ * já formatado. Ex: (["domingo", "quinta"]) → "Domingos e Quintas".
+ */
+export function diasAtuacaoPorExtenso(dias: string[]) {
+  const rotulos = dias.map((dia) => ROTULOS_DIA_ATUACAO[dia] ?? dia);
+  if (rotulos.length <= 1) return rotulos.join('');
+  return `${rotulos.slice(0, -1).join(', ')} e ${rotulos[rotulos.length - 1]}`;
 }

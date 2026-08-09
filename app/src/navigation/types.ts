@@ -37,6 +37,8 @@ export type InicioStackParamList = {
   MeusEventos: undefined;
   AvisosLista: undefined;
   AvisoDetalhe: { avisoId: string };
+  GruposLista: undefined;
+  GrupoDetalhe: { grupoId: string };
 };
 
 /**
@@ -109,3 +111,6 @@ export type ServirScreenProps<T extends keyof ServirStackParamList> = StackScree
 
 /** Alias para as telas do módulo de Agenda, que vivem na pilha de Início. */
 export type AgendaScreenProps<T extends keyof InicioStackParamList> = InicioScreenProps<T>;
+
+/** Alias para as telas de Pequenos Grupos, que vivem na pilha de Início (RF-004). */
+export type GruposScreenProps<T extends keyof InicioStackParamList> = InicioScreenProps<T>;

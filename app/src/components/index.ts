@@ -22,6 +22,7 @@ export * from './EstudosAbaSeries';
 export * from './EventoCard';
 export * from './EventoListaCard';
 export * from './EscalaCard';
+export * from './GrupoListaCard';
 export * from './GrupoResumoCard';
 export * from './ImagemComFallback';
 export * from './Input';

@@ -147,7 +147,10 @@ export default function PerfilScreen({ navigation }: AppTabScreenProps<'Perfil'>
               <GrupoResumoCard
                 key={grupo.id}
                 grupo={grupo}
-                onPress={() => emBreve('Detalhe do Grupo', 'Fase 4')}
+                // RF-031: a tela vive na pilha da aba irmã Início (RF-004).
+                onPress={() =>
+                  navigation.navigate('Inicio', { screen: 'GrupoDetalhe', params: { grupoId: grupo.id } })
+                }
               />
             ))}
           </ScrollView>

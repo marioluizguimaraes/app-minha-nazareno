@@ -67,6 +67,7 @@ export default function HomeScreen({ navigation }: InicioScreenProps<'Home'>) {
   /** Destinos já construídos. `undefined` deixa o atalho inerte. */
   const ATALHOS: Partial<Record<string, () => void>> = {
     agenda: () => navigation.navigate('AgendaLista'),
+    grupos: () => navigation.navigate('GruposLista'),
     dizimos: () => navigation.getParent()?.navigate('Dizimos'),
     estudos: () => navigation.getParent()?.navigate('Conteudos'),
   };
