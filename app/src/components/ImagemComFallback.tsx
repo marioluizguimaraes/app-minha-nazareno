@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.imagemFallbackBg,
   },
   fallback: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: colors.imagemFallbackBg,
     alignItems: 'center',
     justifyContent: 'center',

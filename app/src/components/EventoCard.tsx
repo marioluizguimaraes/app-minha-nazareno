@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
   },
   scrim: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(6, 17, 32, 0.45)',
   },
   dateBadge: {

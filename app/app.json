@@ -8,10 +8,6 @@
     "assetBundlePatterns": [
       "**/*"
     ],
-    "splash": {
-      "resizeMode": "contain",
-      "backgroundColor": "#FAF7F2"
-    },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.minhaNazareno.app",
@@ -24,10 +20,13 @@
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#FAF7F2"
-      }
+      },
+      "permissions": [
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT"
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png",
       "bundler": "metro"
     },
     "plugins": [
@@ -38,15 +37,21 @@
           "faceIDPermission": "Use sua biometria para entrar no app com segurança."
         }
       ],
+      "expo-notifications",
+      "expo-font",
       [
-        "expo-notifications",
+        "expo-splash-screen",
         {
-          "icon": "./assets/images/notification-icon.png",
-          "color": "#FAF7F2",
-          "sounds": []
+          "resizeMode": "contain",
+          "backgroundColor": "#FAF7F2"
         }
       ],
-      "expo-font"
-    ]
+      "expo-status-bar"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "8d917e2f-5323-40f0-84a1-970e93da8958"
+      }
+    }
   }
 }

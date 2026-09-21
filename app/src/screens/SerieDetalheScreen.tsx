@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   capaVeu: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(6, 17, 32, 0.35)',
   },
   capaHeader: {
