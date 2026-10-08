@@ -225,17 +225,19 @@ final appRouter = GoRouter(
               name: AppRoutes.ministeriosLista,
               builder: (context, state) => const MinisteriosScreen(),
               routes: [
+                // Estática antes da dinâmica: senão ':ministerioId' casa
+                // com "escalacao" como se fosse um id de ministério.
+                GoRoute(
+                  path: 'escalacao',
+                  name: AppRoutes.escalacao,
+                  builder: (context, state) => const EscalacaoScreen(),
+                ),
                 GoRoute(
                   path: ':ministerioId',
                   name: AppRoutes.ministerioDetalhe,
                   builder: (context, state) => MinisterioDetalheScreen(
                     ministerioId: state.pathParameters['ministerioId']!,
                   ),
-                ),
-                GoRoute(
-                  path: 'escalacao',
-                  name: AppRoutes.escalacao,
-                  builder: (context, state) => const EscalacaoScreen(),
                 ),
               ],
             ),

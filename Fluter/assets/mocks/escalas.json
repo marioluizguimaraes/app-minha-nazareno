@@ -1,0 +1,50 @@
+[
+  {
+    "id": "esc_001",
+    "ministerioId": "min_001",
+    "usuarioId": "usr_001",
+    "dataHora": "2026-08-16T19:00:00",
+    "funcao": "Vocal",
+    "status": "confirmado"
+  },
+  {
+    "id": "esc_002",
+    "ministerioId": "min_002",
+    "usuarioId": "usr_001",
+    "dataHora": "2026-08-20T19:30:00",
+    "funcao": "Operador de Transmissão",
+    "status": "aguardando_confirmacao"
+  },
+  {
+    "id": "esc_003",
+    "ministerioId": "min_001",
+    "usuarioId": "usr_001",
+    "dataHora": "2026-08-30T19:00:00",
+    "funcao": "Backing Vocal",
+    "status": "confirmado"
+  },
+  {
+    "id": "esc_004",
+    "ministerioId": "min_002",
+    "usuarioId": "usr_001",
+    "dataHora": "2026-09-03T19:30:00",
+    "funcao": "Operador de Câmera",
+    "status": "aguardando_confirmacao"
+  },
+  {
+    "id": "esc_005",
+    "ministerioId": "min_001",
+    "usuarioId": "usr_001",
+    "dataHora": "2026-07-19T19:00:00",
+    "funcao": "Vocal",
+    "status": "confirmado"
+  },
+  {
+    "id": "esc_006",
+    "ministerioId": "min_002",
+    "usuarioId": "usr_001",
+    "dataHora": "2026-07-09T19:30:00",
+    "funcao": "Operador de Transmissão",
+    "status": "confirmado"
+  }
+]
